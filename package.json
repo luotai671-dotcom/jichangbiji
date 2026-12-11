@@ -7,8 +7,8 @@
     "dev": "astro dev",
     "start": "astro dev",
     "check": "astro check",
-    "test": "node scripts/validate-single-sitemap.ts && node scripts/validate-seo-site.ts",
-    "build": "astro check && astro build && node scripts/validate-single-sitemap.ts && node scripts/validate-seo-site.ts",
+    "test": "npx esbuild scripts/validate-single-sitemap.ts --bundle --platform=node --format=esm --outfile=.astro/validate-single-sitemap.mjs && node .astro/validate-single-sitemap.mjs && npx esbuild scripts/validate-seo-site.ts --bundle --platform=node --format=esm --outfile=.astro/validate-seo-site.mjs && node .astro/validate-seo-site.mjs",
+    "build": "astro check && astro build && npm run test",
     "preview": "astro preview",
     "astro": "astro"
   },
