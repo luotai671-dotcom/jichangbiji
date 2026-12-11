@@ -1,0 +1,138 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { PRIMARY_NAV } from '@data/navigation';
+
+const nav = PRIMARY_NAV.find((n) => n.id === 'tech')!;
+const techArticles = (await getCollection('articles'))
+  .filter((a) => a.data.category === 'tech')
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const protocolCards = [
+  {
+    name: 'VLESS + Reality',
+    href: '/articles/tech/vless-reality-protocol-deep-dive/',
+    summary: '无需服务端自备域名与证书，直接借用目标站点的真实 TLS 指纹特征，目前公网抗干扰能力最强。',
+  },
+  {
+    name: 'Hysteria2 (QUIC)',
+    href: '/articles/tech/hysteria2-quic-protocol-deep-dive/',
+    summary: '基于 UDP/QUIC 协议与自研 Brutal 拥塞控制，在移动网络或高丢包跨洋链路上吞吐优势显著，但需留意部分地区 UDP QoS。',
+  },
+  {
+    name: 'Trojan',
+    href: '/articles/tech/trojan-protocol-deep-dive/',
+    summary: '标准 HTTPS/TLS 伪装协议，生态最成熟、全平台客户端兼容度 100%，在专线场景下非常稳健。',
+  },
+  {
+    name: 'Shadowsocks-2022',
+    href: '/articles/tech/shadowsocks-2022-protocol-deep-dive/',
+    summary: '现代化 BLAKE3 密钥派生与时间戳防重放设计，加解密 CPU 开销极低，是专线机场与软路由高吞吐首选之一。',
+  },
+];
+---
+
+<BaseLayout
+  title="线路技术研究：IEPL、IPLC、BGP 中转与现代代理协议解析"
+  description="深入研究跨境网络物理链路（IEPL/IPLC、BGP多线中转、CN2 GIA/9929）、VLESS-Reality、Hysteria2、Trojan 与 Shadowsocks-2022 协议特性。"
+  keywords={['机场线路推荐', 'IEPL专线', 'BGP中转', 'CN2 GIA', 'VLESS-Reality', 'Hysteria2', 'Trojan', 'Shadowsocks-2022']}
+  activeNav="tech"
+>
+  <ChannelHeader nav={nav} headline="跨境线路技术与传输协议研究" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 40px;">
+    <section id="routes">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">一、主流物理链路架构对比</h2>
+          <p class="section-heading__sub">点击对应链路查看 3,400+ 字深度技术原理、路由追踪与配置指南</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>链路类型</th>
+              <th>跨境传输路径</th>
+              <th>晚高峰抗拥塞</th>
+              <th>典型延迟 (至香港)</th>
+              <th>成本定位</th>
+              <th>深度专题</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>IEPL / IPLC 专线</strong></td>
+              <td>点对点运营商内网专线</td>
+              <td>极强（独立保障带宽）</td>
+              <td style="font-family: var(--font-mono);">15–38 ms</td>
+              <td>高</td>
+              <td style="white-space: nowrap;">
+                <a href="/articles/topics/iepl-dedicated-line-research/" style="color: var(--accent-teal); font-weight: 600;">IEPL</a>
+                {' · '}
+                <a href="/articles/topics/iplc-dedicated-line-research/" style="color: var(--accent-teal); font-weight: 600;">IPLC</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>国内 BGP 多线中转</strong></td>
+              <td>国内 BGP 入口 → 公网隧道 → 落地</td>
+              <td>较强（依赖入口与出口质量）</td>
+              <td style="font-family: var(--font-mono);">40–75 ms</td>
+              <td>中等</td>
+              <td>
+                <a href="/articles/tech/domestic-bgp-multi-line-transit/" style="color: var(--accent-teal); font-weight: 600;">阅读全文 →</a>
+              </td>
+            </tr>
+            <tr>
+              <td><strong>直连优化 (CN2 GIA/9929)</strong></td>
+              <td>本地宽带直接连接优化海外机房</td>
+              <td>中等（受单网高峰波动影响）</td>
+              <td style="font-family: var(--font-mono);">45–95 ms</td>
+              <td>中低</td>
+              <td>
+                <a href="/articles/tech/cn2-gia-9929-cmi-direct-routes/" style="color: var(--accent-teal); font-weight: 600;">阅读全文 →</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="protocols">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">二、主流代理协议演进对比</h2>
+          <p class="section-heading__sub">Trojan、VLESS-Reality、Hysteria2 与 Shadowsocks-2022（均配备独立 3,400+ 字深度解析）</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        {
+          protocolCards.map((p) => (
+            <a href={p.href} class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+              <div>
+                <h3 style="margin-top: 0; margin-bottom: 8px;">{p.name}</h3>
+                <p style="font-size: 0.88rem; color: var(--ink-secondary); margin: 0;">{p.summary}</p>
+              </div>
+              <div style="font-size: 0.84rem; font-weight: 600; color: var(--accent-teal);">
+                阅读协议深度解析与配置示例 →
+              </div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="qos">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">三、全部线路与协议技术文章（{techArticles.length} 篇）</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        {techArticles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

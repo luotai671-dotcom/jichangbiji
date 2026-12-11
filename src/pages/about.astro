@@ -1,0 +1,35 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SITE } from '@data/site';
+---
+
+<BaseLayout
+  title="关于我们 — 机场笔记编辑部"
+  description="了解机场笔记（Jichang Notes）的独立定位、内容编辑规范、数据核验原则与联系方式。"
+  keywords={['关于机场笔记', 'Jichang Notes', '独立机场测评']}
+>
+  <div class="container container--narrow" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '关于我们' }]} />
+
+    <article class="card prose" style="padding: clamp(22px, 3vw, 36px);">
+      <div class="eyebrow">ABOUT US · 编辑部简介</div>
+      <h1 style="font-family: var(--font-serif); margin-top: 8px;">关于 {SITE.brandName}（{SITE.englishBrand}）</h1>
+      <p>
+        <strong>机场笔记（{SITE.englishBrand}）</strong>是一家专注于跨境网络线路研究、机场服务信息整理、全平台客户端教程及网络安全实践的独立资料平台（域名：<code>{SITE.domain}</code>）。
+      </p>
+
+      <h2>一、我们的核心原则</h2>
+      <ul>
+        <li><strong>拒绝虚构评测数据：</strong>对于未实际部署连续探针或未实测的机场，绝不编造虚假延迟数字、在线率百分比、节点数量或千兆测速截图。</li>
+        <li><strong>明确区分数据来源：</strong>所有品牌的起步价格、线路标注、传输协议与优惠码均清楚标明为「商家公开信息」，同时提供可由读者自行复现的验证方法。</li>
+        <li><strong>聚焦长期实用价值：</strong>除品牌档案外，我们持续建设 IEPL/IPLC 技术原理、全平台开源客户端配置、AI 工具合规分流与 DNS 防泄漏指南。</li>
+      </ul>
+
+      <h2>二、内容更新与纠错机制</h2>
+      <p>
+        机场服务商的套餐定价、入口域名与优惠政策可能随时调整。如您发现页面中的优惠码失效或参数变更，欢迎参考 <a href="/disclosure/">商业合作与利益披露</a> 或通过官方渠道反馈核实。
+      </p>
+    </article>
+  </div>
+</BaseLayout>

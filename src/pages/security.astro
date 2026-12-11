@@ -1,0 +1,74 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { PRIMARY_NAV } from '@data/navigation';
+
+const nav = PRIMARY_NAV.find((n) => n.id === 'security')!;
+const secArticles = (await getCollection('articles')).filter(
+  (a) => a.data.category === 'security' || a.id.includes('dns') || a.id.includes('risk')
+);
+
+const secTopics = [
+  {
+    id: 'dns-leak',
+    title: 'DNS 污染检测与 Fake-IP 防泄漏加固',
+    body: '详解明文 UDP 53 污染原理、Mihomo 分层加密 DoH 配置与浏览器 WebRTC 泄漏自检步骤。',
+    href: '/articles/dns-leak-and-privacy-hardening/',
+  },
+  {
+    id: 'client-audit',
+    title: '账号风控审计、Token 保密与客户端安全校验',
+    body: '了解并发 IP 计数逻辑、订阅链接防泄露、防假冒客服钓鱼与开源安装包哈希核验准则。',
+    href: '/articles/faq/account-risk-control-and-audit/',
+  },
+  {
+    id: 'isolation',
+    title: '高敏身份隔离与多客户端配置备份规范',
+    body: '构建金融/政务直连隔离规则与跨设备加密配置备份流程，降低安全暴露面。',
+    href: '/articles/guides/multi-client-subscription-backup/',
+  },
+];
+---
+
+<BaseLayout
+  title="网络安全与隐私防护实践"
+  description="代理环境下的 DNS 泄漏检测、WebRTC 真实 IP 防护、开源客户端校验与高敏感账号链路隔离指南。"
+  keywords={['机场网络安全', 'DNS泄漏检测', 'Fake-IP', '代理隐私防护']}
+  activeNav="security"
+>
+  <ChannelHeader nav={nav} headline="网络安全、DNS 防泄漏与隐私边界" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 40px;">
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">安全与隐私核心专题（点击进入完整长文）</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        {
+          secTopics.map((t) => (
+            <a id={t.id} href={t.href} class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+              <div>
+                <h3 style="margin-top: 0; margin-bottom: 8px;">{t.title}</h3>
+                <p style="font-size: 0.88rem; color: var(--ink-secondary); margin: 0;">{t.body}</p>
+              </div>
+              <div style="font-size: 0.84rem; font-weight: 600; color: var(--accent-teal);">阅读完整安全指南 →</div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2 class="section-heading__title">网络安全与风控专题文章</h2>
+      </div>
+      <div class="grid-3">
+        {secArticles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,90 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { PRIMARY_NAV } from '@data/navigation';
+import { SERVICES } from '@data/services';
+
+const nav = PRIMARY_NAV.find((n) => n.id === 'rankings')!;
+const rankingArticles = (await getCollection('articles'))
+  .filter((a) => a.data.category === 'rankings' || a.data.category === 'reviews')
+  .slice(0, 6);
+---
+
+<BaseLayout
+  title="2026 机场排行榜：23 家 VLESS 专线机场完整顺位"
+  description="机场笔记 23 家收录机场固定排行榜：闪电鼠第1主推、大佬云第2、榴莲云至环球梯第3-6、极连云第7及第8-23名完整档案。"
+  keywords={['机场排行榜', '机场推荐排名', '23家机场排行']}
+  activeNav="rankings"
+>
+  <ChannelHeader nav={nav} headline="23 家机场完整排行榜（固定顺位）" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 40px;">
+    <section id="stability">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">一、23 家品牌固定排名总表</h2>
+          <p class="section-heading__sub">严禁虚构延迟、在线率与节点数；下表展示已核验的基础参数、专属优惠码与独立测评入口</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>排名</th>
+              <th>品牌</th>
+              <th>起步价格</th>
+              <th>线路类型</th>
+              <th>协议</th>
+              <th>优惠码</th>
+              <th>品牌档案 / 测评</th>
+              <th>官方入口</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              SERVICES.map((s) => (
+                <tr>
+                  <td>
+                    <strong style="font-family: var(--font-mono);">#{s.rank}</strong>
+                    {s.isFeatured && <span class="tag tag--signal" style="margin-left: 6px; font-size: 0.7rem;">主推</span>}
+                  </td>
+                  <td><strong><a href={`/brands/${s.slug}/`}>{s.name}</a></strong></td>
+                  <td>{s.startingPrice}</td>
+                  <td>{s.routeType}</td>
+                  <td><span class="tag tag--teal">{s.protocol}</span></td>
+                  <td>{s.couponCode ? <code>{s.couponCode}</code> : '无'}</td>
+                  <td>
+                    <a href={`/brands/${s.slug}/`} style="color: var(--accent-teal); font-weight: 600;">档案</a>
+                    {' · '}
+                    <a href={`/articles/${s.reviewSlug}/`} style="font-weight: 600;">测评</a>
+                  </td>
+                  <td>
+                    <a
+                      href={s.goUrl}
+                      target="_blank"
+                      rel="nofollow sponsored noopener noreferrer"
+                      style="color: var(--accent-teal); font-weight: 600;"
+                    >
+                      官网 ↗
+                    </a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2 class="section-heading__title">榜单相关深度测评文章</h2>
+      </div>
+      <div class="grid-3">
+        {rankingArticles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,278 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { SERVICES, type ServiceBrand } from '@data/services';
+
+export async function getStaticPaths() {
+  return SERVICES.map((service) => ({
+    params: { slug: service.slug },
+    props: { service },
+  }));
+}
+
+interface Props {
+  service: ServiceBrand;
+}
+
+const { service } = Astro.props;
+const allArticles = await getCollection('articles');
+const reviewArticle = allArticles.find((a) => a.id === service.reviewSlug);
+
+const routeExplanation =
+  service.routeCategory === 'IEPL+内网专线'
+    ? '该品牌标注采用「IEPL + 内网专线」组合传输。IEPL（国际以太网专线）属于运营商级二层点对点专网通道，配合国内入口内网转发，可显著降低晚高峰公网国际出口拥塞带来的丢包与抖动。'
+    : service.routeCategory === 'IEPL'
+      ? '该品牌标注采用「IEPL」专线架构。相比普通公网直连或单线中转，IEPL 专线在跨境物理段具备独立带宽保障，通常在晚高峰（20:00–23:30）能保持更稳定的延迟基线。'
+      : service.routeCategory === 'IPLC'
+        ? '该品牌标注采用「IPLC 专线」架构。IPLC（国际私有租用线路）通过运营商点对点私有通道进行跨境传输，旨在绕开民用公网拥塞瓶颈，适合对连线稳定性要求较高的日常办公与流媒体场景。'
+        : '该品牌在基础资料中暂未明确披露具体物理链路类型（IEPL、IPLC 或公网中转）。机场笔记不作无依据猜测，建议用户在官网面板查看节点分组标注或先通过月付实测路由特征。';
+---
+
+<BaseLayout
+  title={`${service.name} 品牌档案与评测详情（Rank #${service.rank}）`}
+  description={`${service.name} 机场完整档案：起步价 ${service.startingPrice}，线路 ${service.routeType}，支持 ${service.protocol} 协议。查看适用场景、客户端兼容性、优惠码与独立测评入口。`}
+  keywords={[service.name, `${service.name}机场`, `${service.name}测评`, `${service.name}优惠码`, service.routeType, service.protocol]}
+  activeNav="reviews"
+  type="brand"
+  brandMeta={{
+    name: service.name,
+    price: service.startingPrice,
+    routeType: service.routeType,
+    protocol: service.protocol,
+  }}
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs
+      items={[
+        { label: '品牌深度测评', href: '/reviews/' },
+        { label: `${service.name}（Rank #${service.rank}）` },
+      ]}
+    />
+
+    <!-- 1. 品牌基本介绍 & 12. 官方入口 -->
+    <section class="card" style="border-top: 4px solid var(--accent-teal); margin-bottom: 28px;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 20px; flex-wrap: wrap;">
+        <div style="flex: 1; min-width: 280px;">
+          <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 10px;">
+            <span class="tag tag--teal">综合榜单 Rank #{service.rank}</span>
+            {service.isFeatured && <span class="tag tag--signal">{service.featuredLabel ?? '主推品牌'}</span>}
+            <span class="tag">{service.priceTier}</span>
+          </div>
+          <h1 style="font-family: var(--font-serif); font-size: clamp(1.7rem, 3vw, 2.3rem); margin: 0 0 10px;">
+            {service.name} — 品牌档案与技术参数全览
+          </h1>
+          <p style="font-size: 0.98rem; color: var(--ink-secondary); margin: 0 0 14px; max-width: 740px;">
+            {service.name} 在机场笔记 23 家收录品牌库中位列 <strong>第 {service.rank} 名</strong>。品牌基础定位为 <strong>{service.startingPrice}</strong>，采用 <strong>{service.routeType}</strong> 线路架构并支持 <strong>{service.protocol}</strong> 传输协议。
+          </p>
+          <div style="font-size: 0.84rem; color: var(--ink-muted); background: var(--bg-paper); padding: 10px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-hairline);">
+            <strong>数据透明声明：</strong>{service.verifiedStatus}
+          </div>
+        </div>
+
+        <!-- 12. 官方入口 -->
+        <aside class="card" style="background: var(--bg-paper); min-width: 270px; max-width: 340px; padding: 18px;">
+          <div class="eyebrow" style="margin-bottom: 8px;">官方注册入口 · 商业合作推广</div>
+          <div style="font-size: 1.35rem; font-weight: 800; font-family: var(--font-mono); margin-bottom: 6px;">
+            {service.startingPrice}
+          </div>
+          {
+            service.couponCode ? (
+              <div style="margin-bottom: 12px; font-size: 0.88rem;">
+                专属优惠码：<code style="font-weight: 700; color: var(--accent-signal); background: var(--accent-signal-soft); padding: 2px 8px; border-radius: 4px;">{service.couponCode}</code>
+              </div>
+            ) : (
+              <div style="margin-bottom: 12px; font-size: 0.85rem; color: var(--ink-muted);">
+                当前未设置专属优惠码，以官网实时价格为准
+              </div>
+            )
+          }
+          <a
+            href={service.goUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            class="btn btn--primary"
+            style="width: 100%; margin-bottom: 10px;"
+          >
+            前往 {service.name} 官方注册 →
+          </a>
+          {
+            reviewArticle && (
+              <a
+                href={`/articles/${reviewArticle.id}/`}
+                class="btn btn--outline"
+                style="width: 100%; margin-bottom: 10px;"
+              >
+                阅读独立深度测评文章
+              </a>
+            )
+          }
+          <div style="font-size: 0.76rem; color: var(--ink-muted); line-height: 1.5;">
+            提示：上方官方按钮为商业合作推广链接（已标注 <code>sponsored nofollow</code>），点击将跳转至服务商独立注册页面。
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 2. 起步价格与套餐说明 (商家声明 vs 本站核验) -->
+    <section style="margin-bottom: 28px;">
+      <div class="section-heading">
+        <h2 class="section-heading__title">起步价格与基础参数核对（商家提供 vs 本站核验）</h2>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>参数维度</th>
+              <th>商家提供数据</th>
+              <th>机场笔记核验说明</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>起步价格</strong></td>
+              <td>{service.merchantDeclared.startingPrice}</td>
+              <td>属于「{service.priceTier}」区间；具体流量配额与周期折扣以官网购买页为准</td>
+            </tr>
+            <tr>
+              <td><strong>线路架构</strong></td>
+              <td>{service.merchantDeclared.routeType}</td>
+              <td>未虚构延迟、在线率与节点数量；建议首次月付测试本地晚高峰表现</td>
+            </tr>
+            <tr>
+              <td><strong>传输协议</strong></td>
+              <td>{service.merchantDeclared.protocol}</td>
+              <td>支持现代 VLESS 协议栈，兼容主流开源 Mihomo / Sing-box 内核客户端</td>
+            </tr>
+            <tr>
+              <td><strong>优惠码</strong></td>
+              <td>{service.merchantDeclared.couponCode ?? '暂无'}</td>
+              <td>{service.couponCode ? `结账时输入 ${service.couponCode} 核验减免金额` : '直接按官网标价选购'}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 3. 线路类型分析 & 4. VLESS 协议说明 -->
+    <div class="grid-2" style="margin-bottom: 28px;">
+      <section class="card">
+        <h2 style="font-family: var(--font-serif); font-size: 1.2rem; margin-top: 0;">线路类型分析：{service.routeType}</h2>
+        <p style="font-size: 0.92rem; color: var(--ink-secondary); margin-bottom: 0;">
+          {routeExplanation}
+        </p>
+      </section>
+
+      <section class="card">
+        <h2 style="font-family: var(--font-serif); font-size: 1.2rem; margin-top: 0;">VLESS 协议技术说明</h2>
+        <p style="font-size: 0.92rem; color: var(--ink-secondary); margin-bottom: 0;">
+          {service.name} 采用 <strong>{service.protocol}</strong> 协议。VLESS 是轻量化无状态传输协议，去除了冗余加密头开销，常配合 TLS 或 XTLS-Vision/Reality 使用，在抗特征识别、握手延迟与路由器/移动端低功耗转发方面表现优异。
+        </p>
+      </section>
+    </div>
+
+    <!-- 5. 适用人群 & 6. 购买前注意事项 -->
+    <div class="grid-2" style="margin-bottom: 28px;">
+      <section class="card">
+        <h2 style="font-family: var(--font-serif); font-size: 1.2rem; margin-top: 0;">适用人群与使用场景</h2>
+        <ul style="margin: 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 8px; color: var(--ink-secondary); font-size: 0.92rem;">
+          {service.targetUsers.map((u) => <li>{u}</li>)}
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 style="font-family: var(--font-serif); font-size: 1.2rem; margin-top: 0;">购买前注意事项</h2>
+        <ul style="margin: 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 8px; color: var(--ink-secondary); font-size: 0.92rem;">
+          {service.considerations.map((c) => <li>{c}</li>)}
+          <li>首次使用建议优先购买月付周期，确认自身运营商（电信/联通/移动）晚高峰可用性后再考虑续费。</li>
+        </ul>
+      </section>
+    </div>
+
+    <!-- 7. 客户端兼容性 & 8. 优惠码说明 -->
+    <div class="grid-2" style="margin-bottom: 28px;">
+      <section class="card">
+        <h2 style="font-family: var(--font-serif); font-size: 1.2rem; margin-top: 0;">客户端兼容性说明（VLESS）</h2>
+        <ul style="margin: 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 8px; color: var(--ink-secondary); font-size: 0.92rem;">
+          <li><strong>Windows / macOS / Linux：</strong>Clash Verge Rev、FlClash、v2rayN（均内置 Mihomo/Xray 核心）。</li>
+          <li><strong>iOS / iPadOS：</strong>Shadowrocket、Stash、Surge（需使用较新版本以完整支持 VLESS 参数）。</li>
+          <li><strong>Android：</strong>Clash Meta for Android、v2rayNG、FlClash。</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2 style="font-family: var(--font-serif); font-size: 1.2rem; margin-top: 0;">优惠码及使用说明</h2>
+        {
+          service.couponCode ? (
+            <p style="font-size: 0.92rem; color: var(--ink-secondary); margin: 0;">
+              通过官方合作入口注册 {service.name} 后，在套餐结算页面的「优惠码 / Coupon」输入框填写 <code>{service.couponCode}</code> 并点击验证，即可查看折后实付金额。部分优惠码可能限首单或特定周期套餐，请以结算页面显示为准。
+            </p>
+          ) : (
+            <p style="font-size: 0.92rem; color: var(--ink-secondary); margin: 0;">
+              {service.name} 当前在机场笔记数据库中未配置单独优惠码。建议注册后留意官网控制台顶部公告，关注季付/半年付自带折扣或节日促销。
+            </p>
+          )
+        }
+      </section>
+    </div>
+
+    <!-- 11. 优缺点分析 -->
+    <section class="card" style="margin-bottom: 28px;">
+      <h2 style="font-family: var(--font-serif); font-size: 1.25rem; margin-top: 0;">优缺点客观分析</h2>
+      <div class="grid-2">
+        <div>
+          <h3 style="font-size: 1rem; color: var(--accent-teal); margin-top: 0;">核心优势</h3>
+          <ul style="margin: 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: var(--ink-secondary);">
+            {service.highlights.map((h) => <li>{h}</li>)}
+          </ul>
+        </div>
+        <div>
+          <h3 style="font-size: 1rem; color: var(--accent-signal); margin-top: 0;">待核实与局限</h3>
+          <ul style="margin: 0; padding-left: 1.25em; display: flex; flex-direction: column; gap: 6px; font-size: 0.9rem; color: var(--ink-secondary);">
+            {service.considerations.map((c) => <li>{c}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. 独立深度测评文章 & 10. 常见问题 -->
+    <div class="grid-2" style="margin-bottom: 28px;">
+      <section class="card">
+        <h2 style="font-family: var(--font-serif); font-size: 1.2rem; margin-top: 0;">独立深度测评文章</h2>
+        {
+          reviewArticle ? (
+            <div>
+              <h3 style="font-size: 1.05rem; margin: 0 0 8px;">
+                <a href={`/articles/${reviewArticle.id}/`} style="color: var(--accent-teal); text-decoration: underline;">
+                  {reviewArticle.data.title}
+                </a>
+              </h3>
+              <p style="font-size: 0.9rem; color: var(--ink-secondary); margin: 0 0 14px;">
+                {reviewArticle.data.description}
+              </p>
+              <a href={`/articles/${reviewArticle.id}/`} class="btn btn--primary" style="font-size: 0.85rem;">
+                立即阅读完整测评 →
+              </a>
+            </div>
+          ) : (
+            <p style="font-size: 0.9rem; color: var(--ink-muted);">深度测评文章正在归档中。</p>
+          )
+        }
+      </section>
+
+      <section class="card">
+        <h2 style="font-family: var(--font-serif); font-size: 1.2rem; margin-top: 0;">{service.name} 常见问题</h2>
+        <div style="display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; color: var(--ink-secondary);">
+          <div>
+            <strong>Q：如何导入 {service.name} 的 VLESS 订阅？</strong>
+            <div>复制官网订阅地址后，在 Clash Verge Rev 或 Shadowrocket 中选择「从 URL 导入」，避免使用过时不支持 VLESS 的旧版客户端。</div>
+          </div>
+          <div>
+            <strong>Q：本站展示的价格与线路信息是否绝对不变？</strong>
+            <div>所有价格、优惠码与线路类型均来源于服务商公开基础资料，实际套餐配额与节点状态请以官方最新控制台为准。</div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

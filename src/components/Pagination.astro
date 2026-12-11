@@ -1,0 +1,40 @@
+---
+interface Props {
+  currentPage: number;
+  totalPages: number;
+  basePath?: string;
+}
+
+const { currentPage, totalPages, basePath = '/articles' } = Astro.props;
+const pages = Array.from({ length: totalPages }, (_, i) => i + 1);
+
+function pageHref(p: number) {
+  return p === 1 ? `${basePath}/` : `${basePath}/page/${p}/`;
+}
+---
+
+{
+  totalPages > 1 && (
+    <nav class="pagination" aria-label="文章分页">
+      {currentPage > 1 && (
+        <a class="pagination__item" href={pageHref(currentPage - 1)}>
+          ← 上一页
+        </a>
+      )}
+      {pages.map((p) => (
+        <a
+          class:list={['pagination__item', { 'is-active': p === currentPage }]}
+          href={pageHref(p)}
+          aria-current={p === currentPage ? 'page' : undefined}
+        >
+          {p}
+        </a>
+      ))}
+      {currentPage < totalPages && (
+        <a class="pagination__item" href={pageHref(currentPage + 1)}>
+          下一页 →
+        </a>
+      )}
+    </nav>
+  )
+}

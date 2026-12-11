@@ -1,0 +1,145 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { PRIMARY_NAV } from '@data/navigation';
+
+const nav = PRIMARY_NAV.find((n) => n.id === 'faq')!;
+const faqArticles = (await getCollection('articles')).filter((a) => a.data.category === 'faq');
+
+const topicPillars = [
+  {
+    id: 'connection',
+    code: '专题 01',
+    title: '订阅与连接故障',
+    articleUrl: '/articles/faq/subscription-and-connection-troubleshooting/',
+    summary: '深入解析订阅导入失败、Timeout 超时、SSL Error 证书报错、TLS 握手失败、系统时间误差、DNS 污染及 Clash/Shadowrocket/v2rayN 全流程排错。',
+  },
+  {
+    id: 'account',
+    code: '专题 02',
+    title: '账号风控与审计',
+    articleUrl: '/articles/faq/account-risk-control-and-audit/',
+    summary: '系统讲解设备并发限制、多设备漫游防误踢、IP 变化风控、异常流量消耗排查、订阅泄露风险、虚假客服识别与高敏账号直连隔离规范。',
+  },
+  {
+    id: 'billing',
+    code: '专题 03',
+    title: '支付与售后常识',
+    articleUrl: '/articles/faq/payment-and-after-sales-guide/',
+    summary: '全面拆解月付与年付区别、续费重置逻辑、维护公告判断、备用入口保存、退款政策核实、优惠码使用及购买前 8 步风险检查清单。',
+  },
+];
+
+const faqs = [
+  {
+    id: 'connection-1',
+    category: '订阅与连接故障',
+    link: '/articles/faq/subscription-and-connection-troubleshooting/',
+    q: '订阅链接导入失败或更新提示 Timeout / SSL Error 怎么办？',
+    a: '常见原因有三类：1) 机场主域名在本地网络被阻断，需前往官网公告获取最新备用订阅域名或开启「通过代理更新订阅」；2) 本地系统时间与标准时间偏差超过 60 秒；3) 复制链接时误带了前后空格。',
+  },
+  {
+    id: 'connection-2',
+    category: '订阅与连接故障',
+    link: '/articles/faq/subscription-and-connection-troubleshooting/',
+    q: '测速有延迟数字，但浏览器打开海外网页一直转圈？',
+    a: '这通常是「有 TCP 延迟但无实际可用带宽」或本地浏览器插件冲突。请先关闭浏览器内其他 VPN/代理扩展（如 SwitchyOmega 冲突），切换至 TUN 模式并检查 DNS 是否能正常解析海外域名。',
+  },
+  {
+    id: 'account-1',
+    category: '账号风控与审计',
+    link: '/articles/faq/account-risk-control-and-audit/',
+    q: '为什么不能在公共场合或公司内网随意分享机场订阅链接？',
+    a: '订阅链接等同于你的账号凭证与流量密钥。一旦泄露，多人多地并发 IP 会触发机场后端的风控审计导致账号被封禁，同时流量也会被他人耗尽。',
+  },
+  {
+    id: 'billing-1',
+    category: '支付与售后常识',
+    link: '/articles/faq/payment-and-after-sales-guide/',
+    q: '机场节点偶尔全部变红维护属于正常现象吗？',
+    a: '中转入口域名更换、上游光缆割接或特殊网络周期都可能导致短时维护。正规机场通常会在官网公告或工单系统提前通知并下发新订阅。建议长期用户常备一家不限时按量备用机场作为灾备。',
+  },
+];
+---
+
+<BaseLayout
+  title="机场常见问题与连接故障排查手册"
+  description="汇总机场订阅更新失败、节点超时、有延迟无网速、设备并发风控及支付售后等高频问题的标准化解决方案与 3 篇 3500+ 字专题长文。"
+  keywords={['机场常见问题', '机场订阅更新失败', '节点超时排查', '机场账号风控', '机场售后常识']}
+  activeNav="faq"
+>
+  <ChannelHeader nav={nav} headline="常见问题与 5 分钟故障自救手册" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 40px;">
+    <!-- 三大独立深度专题长文入口 -->
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">三大核心专题深度手册（每篇 3000+ 字完整实战）</h2>
+          <p class="section-heading__sub">覆盖订阅排错、账号风控审计与支付售后全流程</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        {
+          topicPillars.map((p) => (
+            <div id={p.id} class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 14px; border-top: 3px solid var(--accent-teal);">
+              <div>
+                <div class="eyebrow" style="margin-bottom: 6px;">{p.code}</div>
+                <h3 style="font-family: var(--font-serif); font-size: 1.2rem; margin: 0 0 8px;">
+                  <a href={p.articleUrl}>{p.title}</a>
+                </h3>
+                <p style="margin: 0; font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.65;">
+                  {p.summary}
+                </p>
+              </div>
+              <a href={p.articleUrl} class="btn btn--primary" style="font-size: 0.84rem;">
+                阅读完整专题指南 →
+              </a>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 快速问答 -->
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">5 分钟高频快查问答</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        {
+          faqs.map((item) => (
+            <article id={item.id} class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="tag tag--teal">{item.category}</span>
+                <a href={item.link} style="font-size: 0.8rem; color: var(--accent-teal); font-weight: 600;">查看长文 →</a>
+              </div>
+              <h3 style="font-family: var(--font-serif); font-size: 1.1rem; margin: 0 0 10px;">
+                Q：{item.q}
+              </h3>
+              <p style="margin: 0; font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.7;">
+                {item.a}
+              </p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <!-- 全部 FAQ 专栏文章 -->
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">常见问题与排错专栏文章（{faqArticles.length} 篇）</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        {faqArticles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

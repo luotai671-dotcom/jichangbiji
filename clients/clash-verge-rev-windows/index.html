@@ -1,0 +1,311 @@
+<!DOCTYPE html><html lang="zh-CN"> <head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Clash Verge Rev Windows 完整配置教程：从下载校验到 TUN 模式与分流实战 | 机场笔记 — Jichang Notes</title><meta name="description" content="详尽的 Windows 端 Clash Verge Rev 使用指南，涵盖 GitHub 官方下载与 SHA256 校验、系统代理与 TUN 虚拟网卡配置、订阅导入、规则与分流覆写及常见故障排查。"><meta name="keywords" content="Clash Verge Rev, Clash Verge Rev Windows 教程, Mihomo 内核, TUN 模式配置, 科学上网客户端, 订阅导入与分流"><meta name="author" content="机场笔记编辑部"><meta name="robots" content="index, follow"><link rel="canonical" href="https://jichangbj.top/clients/clash-verge-rev-windows/"><link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' fill='none'%3E%3Crect width='64' height='64' rx='14' fill='%23141619'/%3E%3Cpath d='M16 14H40L48 22V50C48 51.1046 47.1046 52 46 52H16C14.8954 52 14 51.1046 14 50V16C14 14.8954 14.8954 14 16 14Z' stroke='%23FAF9F6' stroke-width='3' stroke-linejoin='round'/%3E%3Cpath d='M40 14V22H48' stroke='%23FAF9F6' stroke-width='3' stroke-linejoin='round'/%3E%3Ccircle cx='24' cy='39' r='3.5' fill='%2314B8A6'/%3E%3Ccircle cx='32' cy='27' r='3.5' fill='%23FAF9F6'/%3E%3Ccircle cx='40' cy='38' r='3.5' fill='%23E04F33'/%3E%3Cpath d='M26.2 36.2L30.1 29.8M33.9 29.8L37.8 35.2M27.5 39H36.5' stroke='%2394A3B8' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="alternate" type="application/rss+xml" title="机场笔记 RSS" href="/rss.xml"><link rel="sitemap" href="/sitemap.xml"><!-- Open Graph --><meta property="og:type" content="article"><meta property="og:site_name" content="机场笔记 · Jichang Notes"><meta property="og:title" content="Clash Verge Rev Windows 完整配置教程：从下载校验到 TUN 模式与分流实战 | 机场笔记 — Jichang Notes"><meta property="og:description" content="详尽的 Windows 端 Clash Verge Rev 使用指南，涵盖 GitHub 官方下载与 SHA256 校验、系统代理与 TUN 虚拟网卡配置、订阅导入、规则与分流覆写及常见故障排查。"><meta property="og:url" content="https://jichangbj.top/clients/clash-verge-rev-windows/"><meta property="og:locale" content="zh_CN"><meta property="article:published_time" content="2026-12-10T00:00:00.000Z"><!-- Twitter Card --><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Clash Verge Rev Windows 完整配置教程：从下载校验到 TUN 模式与分流实战 | 机场笔记 — Jichang Notes"><meta name="twitter:description" content="详尽的 Windows 端 Clash Verge Rev 使用指南，涵盖 GitHub 官方下载与 SHA256 校验、系统代理与 TUN 虚拟网卡配置、订阅导入、规则与分流覆写及常见故障排查。"><!-- Structured Data --><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Clash Verge Rev Windows 完整配置教程：从下载校验到 TUN 模式与分流实战","description":"详尽的 Windows 端 Clash Verge Rev 使用指南，涵盖 GitHub 官方下载与 SHA256 校验、系统代理与 TUN 虚拟网卡配置、订阅导入、规则与分流覆写及常见故障排查。","url":"https://jichangbj.top/clients/clash-verge-rev-windows/","datePublished":"2026-12-10T00:00:00.000Z","dateModified":"2026-12-10T00:00:00.000Z","author":{"@type":"Organization","name":"机场笔记编辑部"},"publisher":{"@type":"Organization","name":"机场笔记","url":"https://jichangbj.top"}}</script><style>.search-modal[data-astro-cid-qk3db3zz]{display:none;position:fixed;inset:0;z-index:600;background:#14161994;backdrop-filter:blur(3px);padding:64px 16px 24px;align-items:flex-start;justify-content:center}.search-modal[data-astro-cid-qk3db3zz].is-open{display:flex}.search-modal__dialog[data-astro-cid-qk3db3zz]{width:100%;max-width:660px;background:var(--bg-surface);border-radius:var(--radius-lg);border:1px solid var(--border-strong);box-shadow:var(--shadow-elevated);overflow:hidden}.search-modal__input-row[data-astro-cid-qk3db3zz]{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--border-hairline)}.search-modal__input-row[data-astro-cid-qk3db3zz] input[data-astro-cid-qk3db3zz]{flex:1;border:none;outline:none;font-size:1rem;font-family:inherit;background:transparent;color:var(--ink-primary)}.search-modal__results[data-astro-cid-qk3db3zz]{max-height:420px;overflow-y:auto;padding:12px 16px}.search-modal__empty[data-astro-cid-qk3db3zz]{font-size:.88rem;color:var(--ink-muted);padding:16px 4px}.search-result-item{display:block;padding:10px 12px;border-radius:var(--radius-md);border:1px solid transparent;margin-bottom:6px}.search-result-item:hover{background:var(--bg-paper);border-color:var(--border-hairline)}.search-result-item__meta{font-size:.75rem;color:var(--accent-teal);font-weight:600}.search-result-item__title{font-weight:700;margin:2px 0;color:var(--ink-primary)}.search-result-item__desc{font-size:.83rem;color:var(--ink-muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}:root{--bg-paper: #faf9f6;--bg-surface: #ffffff;--bg-subtle: #f3f1ec;--bg-muted: #eae7e0;--bg-dark: #141619;--ink-primary: #141619;--ink-secondary: #3f444e;--ink-muted: #646b78;--ink-inverse: #faf9f6;--accent-teal: #0d6e6e;--accent-teal-hover: #095252;--accent-teal-soft: #e6f4f4;--accent-signal: #c83e2b;--accent-signal-soft: #fdf0ee;--accent-amber: #b45309;--accent-amber-soft: #fef6e7;--border-hairline: #e4e1da;--border-strong: #c9c4b8;--border-ink: #141619;--font-sans: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;--font-serif: "Noto Serif SC", "Source Han Serif SC", "Songti SC", Georgia, serif;--font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;--container-max: 1320px;--container-narrow: 860px;--radius-sm: 4px;--radius-md: 8px;--radius-lg: 12px;--shadow-card: 0 1px 3px rgba(20, 22, 25, .05), 0 1px 2px rgba(20, 22, 25, .03);--shadow-elevated: 0 10px 30px rgba(20, 22, 25, .08)}*,*:before,*:after{box-sizing:border-box}html{scroll-behavior:smooth;font-size:16px;-webkit-text-size-adjust:100%}body{margin:0;background-color:var(--bg-paper);color:var(--ink-primary);font-family:var(--font-sans);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}img,svg{max-width:100%;height:auto;display:block}a{color:inherit;text-decoration:none}button{font-family:inherit;cursor:pointer}.container{width:100%;max-width:var(--container-max);margin-inline:auto;padding-inline:clamp(16px,3vw,32px)}.container--narrow{max-width:var(--container-narrow)}.reading-progress{position:fixed;top:0;left:0;width:0%;height:3px;background:linear-gradient(90deg,var(--accent-teal),var(--accent-signal));z-index:1000;transition:width .08s linear}.site-header{background-color:var(--bg-surface);border-bottom:1px solid var(--border-hairline);position:sticky;top:0;z-index:200}.masthead-top{border-bottom:1px solid var(--border-hairline);background-color:var(--bg-paper);font-size:.78rem;color:var(--ink-muted)}.masthead-top__inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:6px}.masthead-meta{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.masthead-badge{display:inline-flex;align-items:center;gap:6px;font-weight:600;color:var(--accent-teal)}.masthead-badge:before{content:"";width:7px;height:7px;border-radius:50%;background-color:var(--accent-teal)}.masthead-links{display:flex;align-items:center;gap:16px}.masthead-links a:hover{color:var(--ink-primary);text-decoration:underline}.masthead-main{padding-block:14px}.masthead-main__inner{display:flex;align-items:center;justify-content:space-between;gap:16px}.brand-lockup{display:inline-flex;align-items:center;gap:12px;min-width:0;flex:1 1 auto}.brand-lockup__text{display:flex;flex-direction:column;line-height:1.2}.brand-lockup__title-row{display:flex;align-items:baseline;gap:8px}.brand-lockup__title{font-family:var(--font-serif);font-size:clamp(1.25rem,2.2vw,1.55rem);font-weight:800;letter-spacing:-.02em;color:var(--ink-primary)}.brand-lockup__en{font-family:var(--font-mono);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-teal);border:1px solid var(--accent-teal);padding:1px 6px;border-radius:3px}.brand-lockup__subtitle{font-size:.78rem;color:var(--ink-muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:420px}.masthead-actions{display:flex;align-items:center;gap:10px;flex-shrink:0}.search-trigger{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--bg-paper);color:var(--ink-secondary);font-size:.85rem;transition:border-color .15s,background-color .15s}.search-trigger:hover{border-color:var(--ink-primary);background:var(--bg-surface)}.search-trigger kbd{font-family:var(--font-mono);font-size:.72rem;padding:1px 5px;background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:3px;color:var(--ink-muted)}.mobile-menu-btn{display:none;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--bg-surface);color:var(--ink-primary)}.nav-rail{border-top:1px solid var(--border-hairline);background:var(--bg-surface);position:relative}.nav-rail__inner{display:flex;align-items:center;justify-content:space-between;gap:8px;min-width:0}.nav-rail__list{display:flex;align-items:center;gap:2px;list-style:none;margin:0;padding:0;min-width:0;flex:1 1 auto;overflow:visible}.nav-rail__item{flex-shrink:0}.nav-rail__item.is-overflowed{display:none}.nav-rail__link{display:inline-flex;align-items:center;gap:5px;padding:10px;font-size:.88rem;font-weight:500;color:var(--ink-secondary);white-space:nowrap;border-bottom:2px solid transparent;transition:color .15s,border-color .15s}.nav-rail__link:hover{color:var(--ink-primary);border-bottom-color:var(--border-strong)}.nav-rail__link.is-active{color:var(--accent-teal);font-weight:700;border-bottom-color:var(--accent-teal)}.nav-rail__num{font-family:var(--font-mono);font-size:.7rem;color:var(--ink-muted)}.nav-more{position:relative;flex-shrink:0}.nav-more__btn{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border:1px solid var(--border-strong);border-radius:var(--radius-md);background:var(--bg-paper);color:var(--ink-primary);font-size:.85rem;font-weight:600;white-space:nowrap}.nav-more__btn:hover,.nav-more__btn.is-active{border-color:var(--accent-teal);color:var(--accent-teal);background:var(--accent-teal-soft)}.nav-more__menu{display:none;position:absolute;top:calc(100% + 6px);right:0;min-width:260px;max-height:75vh;overflow-y:auto;background:var(--bg-surface);border:1px solid var(--border-strong);border-radius:var(--radius-lg);box-shadow:var(--shadow-elevated);padding:8px;z-index:350}.nav-more.is-open .nav-more__menu{display:flex;flex-direction:column;gap:2px}.nav-more__link{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--radius-md);font-size:.88rem;font-weight:500;color:var(--ink-secondary)}.nav-more__link:hover,.nav-more__link.is-active{background:var(--accent-teal-soft);color:var(--accent-teal);font-weight:700}.nav-more__divider{margin:6px 4px;border-top:1px solid var(--border-hairline);padding-top:6px;font-size:.72rem;font-weight:700;color:var(--ink-muted);padding-inline:8px}.mobile-drawer{display:none;position:fixed;inset:0;z-index:500;background:#1416198c;backdrop-filter:blur(3px)}.mobile-drawer.is-open{display:block}.mobile-drawer__panel{position:absolute;top:0;right:0;width:min(86vw,340px);height:100%;background:var(--bg-surface);padding:20px;overflow-y:auto;box-shadow:var(--shadow-elevated);display:flex;flex-direction:column;gap:16px}.mobile-drawer__header{display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border-hairline)}.mobile-drawer__nav{display:flex;flex-direction:column;gap:4px}.mobile-drawer__group{border-bottom:1px solid var(--border-hairline);padding-bottom:4px}.mobile-drawer__row{display:flex;align-items:center;justify-content:space-between;gap:6px}.mobile-drawer__link{flex:1;display:flex;align-items:center;padding:10px;border-radius:var(--radius-md);font-weight:500;font-size:.92rem;color:var(--ink-secondary)}.mobile-drawer__link:hover,.mobile-drawer__link.is-active{background:var(--accent-teal-soft);color:var(--accent-teal);font-weight:700}.mobile-drawer__toggle{width:34px;height:34px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--border-hairline);border-radius:var(--radius-md);background:var(--bg-paper);color:var(--ink-secondary);flex-shrink:0}.mobile-drawer__sub{display:none;flex-direction:column;gap:2px;padding:2px 0 8px 20px}.mobile-drawer__group.is-expanded .mobile-drawer__sub{display:flex}.mobile-drawer__sub a{padding:6px 10px;font-size:.83rem;color:var(--ink-muted);border-radius:var(--radius-sm)}.mobile-drawer__sub a:hover{background:var(--bg-subtle);color:var(--accent-teal)}.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-mono);font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.08em;color:var(--accent-teal)}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:2px solid var(--border-ink);margin-bottom:20px;flex-wrap:wrap}.section-heading__title{margin:0;font-family:var(--font-serif);font-size:clamp(1.3rem,2.2vw,1.7rem);font-weight:800;line-height:1.25}.section-heading__sub{margin:4px 0 0;font-size:.9rem;color:var(--ink-muted)}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:var(--radius-md);font-size:.9rem;font-weight:600;border:1px solid transparent;transition:all .15s ease}.btn--primary{background:var(--ink-primary);color:var(--ink-inverse)}.btn--primary:hover{background:var(--accent-teal)}.btn--outline{background:var(--bg-surface);color:var(--ink-primary);border-color:var(--border-strong)}.btn--outline:hover{border-color:var(--ink-primary);background:var(--bg-subtle)}.tag{display:inline-flex;align-items:center;padding:2px 9px;border-radius:999px;font-size:.75rem;font-weight:500;background:var(--bg-subtle);color:var(--ink-secondary);border:1px solid var(--border-hairline)}.tag--teal{background:var(--accent-teal-soft);color:var(--accent-teal);border-color:transparent}.tag--signal{background:var(--accent-signal-soft);color:var(--accent-signal);border-color:transparent}.tag--amber{background:var(--accent-amber-soft);color:var(--accent-amber);border-color:transparent}.card{background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:var(--radius-lg);padding:20px;box-shadow:var(--shadow-card);transition:border-color .18s,transform .18s,box-shadow .18s}.card:hover{border-color:var(--border-strong);box-shadow:var(--shadow-elevated)}.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.grid-4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--border-hairline);border-radius:var(--radius-lg);background:var(--bg-surface)}table.data-table{width:100%;min-width:680px;border-collapse:collapse;font-size:.9rem;text-align:left}table.data-table th{background:var(--bg-subtle);color:var(--ink-primary);font-weight:700;padding:12px 16px;border-bottom:2px solid var(--border-strong);white-space:nowrap}table.data-table td{padding:12px 16px;border-bottom:1px solid var(--border-hairline);vertical-align:top}table.data-table tr:last-child td{border-bottom:none}table.data-table tr:hover td{background:var(--bg-paper)}.breadcrumbs{display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:.84rem;color:var(--ink-muted);margin-bottom:18px}.breadcrumbs a:hover{color:var(--accent-teal);text-decoration:underline}.article-layout{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:36px;align-items:start}.prose{font-size:1.02rem;line-height:1.85;color:var(--ink-primary)}.prose h2{font-family:var(--font-serif);font-size:1.45rem;margin-top:2.2em;margin-bottom:.7em;padding-bottom:6px;border-bottom:1px solid var(--border-hairline);scroll-margin-top:120px}.prose h3{font-size:1.18rem;margin-top:1.6em;margin-bottom:.5em;scroll-margin-top:120px}.prose p{margin-block:1em}.prose ul,.prose ol{padding-left:1.5em;margin-block:1em}.prose blockquote{margin:1.4em 0;padding:12px 18px;border-left:4px solid var(--accent-teal);background:var(--bg-subtle);border-radius:0 var(--radius-md) var(--radius-md) 0;color:var(--ink-secondary)}.prose pre{padding:16px;border-radius:var(--radius-md);border:1px solid var(--border-hairline);overflow-x:auto;font-size:.88rem}.prose code{font-family:var(--font-mono);font-size:.88em;background:var(--bg-subtle);padding:2px 5px;border-radius:4px}.prose pre code{background:none;padding:0}.toc-box{position:sticky;top:130px;background:var(--bg-surface);border:1px solid var(--border-hairline);border-radius:var(--radius-lg);padding:18px}.toc-box__title{font-size:.85rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-muted);margin:0 0 12px}.toc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.86rem}.toc-list a{color:var(--ink-secondary);display:block;line-height:1.4}.toc-list a:hover{color:var(--accent-teal)}.toc-list__item--h3{padding-left:14px;font-size:.82rem}.pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:36px;flex-wrap:wrap}.pagination__item{display:inline-flex;align-items:center;justify-content:center;min-width:38px;height:38px;padding-inline:12px;border:1px solid var(--border-hairline);border-radius:var(--radius-md);background:var(--bg-surface);font-size:.88rem;font-weight:500}.pagination__item.is-active{background:var(--ink-primary);color:var(--ink-inverse);border-color:var(--ink-primary)}.site-footer{margin-top:64px;background:#0f1114;color:var(--ink-inverse);border-top:3px solid var(--accent-teal);padding-block:52px 28px}.footer-grid{display:grid;grid-template-columns:1.55fr repeat(4,minmax(0,1fr));gap:28px;padding-bottom:36px;border-bottom:1px solid rgba(255,255,255,.12)}.footer-brand-card{padding-right:12px}.footer-brand-pillars{list-style:none;margin:14px 0 16px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:.84rem;color:#cbd5e1}.footer-brand-pillars li{display:flex;align-items:center;gap:8px}.footer-brand-pillars li:before{content:"—";color:#14b8a6;font-family:var(--font-mono)}.footer-heading{font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#14b8a6;margin:0 0 14px}.footer-col-toggle{display:none}.footer-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.86rem;color:#cbd5e1}.footer-links a{display:inline-block;padding-block:2px;transition:color .15s}.footer-links a:hover{color:#fff;text-decoration:underline}.footer-bottom{padding-top:20px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.82rem;color:#94a3b8}@media(max-width:1024px){.grid-4,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}.article-layout{grid-template-columns:minmax(0,1fr)}.toc-box{position:static;order:-1}.footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.footer-brand-card{grid-column:1 / -1;padding-bottom:12px;border-bottom:1px solid rgba(255,255,255,.08)}}@media(max-width:767px){.masthead-top,.brand-lockup__subtitle,.search-trigger kbd,.nav-rail{display:none}.mobile-menu-btn{display:inline-flex}.grid-4,.grid-3,.grid-2{grid-template-columns:minmax(0,1fr)}.footer-grid{grid-template-columns:minmax(0,1fr);gap:14px}.footer-col-group{border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:10px}.footer-col-group .footer-heading{display:none}.footer-col-toggle{display:flex;width:100%;align-items:center;justify-content:space-between;background:transparent;border:none;color:#14b8a6;font-size:.92rem;font-weight:700;padding:8px 0;text-align:left}.footer-col-group .footer-links{display:none;padding-top:6px;gap:10px}.footer-col-group.is-open .footer-links{display:flex}.footer-links a{padding-block:4px}}
+</style></head> <body> <header class="site-header"> <!-- Editorial Top Bar --> <div class="masthead-top"> <div class="container masthead-top__inner"> <div class="masthead-meta"> <span class="masthead-badge">2026–2027 研究资料库 · 独立评测平台</span> <span>持续核验更新 · 真实透明披露</span> </div> <div class="masthead-links"> <a href="/topics/">完整内容索引</a> <a href="/articles/">全部文章归档</a> </div> </div> </div> <!-- Brand Masthead --> <div class="masthead-main"> <div class="container masthead-main__inner"> <a href="/" class="brand-lockup" aria-label="机场笔记 (Jichang Notes) 首页"> <svg width="42" height="42" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink: 0;"> <rect width="64" height="64" rx="14" fill="#141619"></rect> <path d="M16 14H40L48 22V50C48 51.1046 47.1046 52 46 52H16C14.8954 52 14 51.1046 14 50V16C14 14.8954 14.8954 14 16 14Z" stroke="#FAF9F6" stroke-width="3" stroke-linejoin="round"></path> <path d="M40 14V22H48" stroke="#FAF9F6" stroke-width="3" stroke-linejoin="round"></path> <circle cx="24" cy="39" r="3.5" fill="#14B8A6"></circle> <circle cx="32" cy="27" r="3.5" fill="#FAF9F6"></circle> <circle cx="40" cy="38" r="3.5" fill="#E04F33"></circle> <path d="M26.2 36.2L30.1 29.8M33.9 29.8L37.8 35.2M27.5 39H36.5" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"></path> </svg> <span class="brand-lockup__text"> <span class="brand-lockup__title-row"> <span class="brand-lockup__title">机场笔记</span> <span class="brand-lockup__en">Jichang Notes</span> </span> <span class="brand-lockup__subtitle">实测数据驱动的机场推荐、节点稳定性追踪与跨境网络技术笔记</span> </span> </a> <div class="masthead-actions"> <button type="button" class="search-trigger" id="open-search-modal" aria-label="打开站内搜索"> <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <circle cx="11" cy="11" r="8"></circle> <path d="m21 21-4.3-4.3"></path> </svg> <span>搜索机场 / 线路 / 教程</span> <kbd>Ctrl K</kbd> </button> <button type="button" class="mobile-menu-btn" id="open-mobile-drawer" aria-label="打开导航菜单" aria-expanded="false"> <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"> <path d="M4 6h16M4 12h16M4 18h16"></path> </svg> </button> </div> </div> </div> <!-- Priority+ Adaptive Editorial Navigation Rail --> <nav class="nav-rail" aria-label="主导航"> <div class="container nav-rail__inner" id="nav-rail-inner"> <ul class="nav-rail__list" id="nav-rail-list"> <li class="nav-rail__item" data-nav-id="home"> <a href="/" class="nav-rail__link"> <span>首页</span> </a> </li><li class="nav-rail__item" data-nav-id="recommendations"> <a href="/recommendations/" class="nav-rail__link"> <span>机场推荐与精选榜单</span> </a> </li><li class="nav-rail__item" data-nav-id="rankings"> <a href="/rankings/" class="nav-rail__link"> <span>机场排行榜与品牌排名</span> </a> </li><li class="nav-rail__item" data-nav-id="reviews"> <a href="/reviews/" class="nav-rail__link"> <span>23家机场深度测评中心</span> </a> </li><li class="nav-rail__item" data-nav-id="pricing"> <a href="/pricing/" class="nav-rail__link"> <span>机场价格与套餐选购</span> </a> </li><li class="nav-rail__item" data-nav-id="tech"> <a href="/tech/" class="nav-rail__link"> <span>机场线路与专线技术研究</span> </a> </li><li class="nav-rail__item" data-nav-id="clients"> <a href="/clients/" class="nav-rail__link is-active"> <span>机场客户端使用教程</span> </a> </li><li class="nav-rail__item" data-nav-id="guides"> <a href="/guides/" class="nav-rail__link"> <span>机场新手入门与选购指南</span> </a> </li><li class="nav-rail__item" data-nav-id="security"> <a href="/security/" class="nav-rail__link"> <span>机场安全与隐私保护</span> </a> </li><li class="nav-rail__item" data-nav-id="faq"> <a href="/faq/" class="nav-rail__link"> <span>机场常见问题与故障排查</span> </a> </li> </ul> <div class="nav-more" id="nav-more"> <button type="button" class="nav-more__btn" id="nav-more-btn" aria-expanded="false" aria-haspopup="true"> <span>更多</span> <span aria-hidden="true">▾</span> </button> <div class="nav-more__menu" id="nav-more-menu" role="menu"> <div id="nav-more-overflow"></div> <div class="nav-more__divider">更多深度专栏</div> <a href="/protocols/" class="nav-more__link" role="menuitem"> <span>机场协议与网络技术研究</span> </a><a href="/multipliers/" class="nav-more__link" role="menuitem"> <span>机场流量倍率与套餐分析</span> </a><a href="/scenarios/" class="nav-more__link" role="menuitem"> <span>机场使用体验与场景评估</span> </a><a href="/brands/" class="nav-more__link" role="menuitem"> <span>机场品牌档案与资料库</span> </a><a href="/ai-tools/" class="nav-more__link" role="menuitem"> <span>AI工具网络环境与客户端指南</span> </a> <a href="/topics/" class="nav-more__link" role="menuitem" style="border-top: 1px solid var(--border-hairline); margin-top: 4px; padding-top: 10px; color: var(--accent-teal); font-weight: 700;">
+查看完整内容索引 →
+</a> </div> </div> </div> </nav> </header> <!-- Independent Mobile Navigation Drawer with Expandable Level-2 Sub-menus --> <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true"> <div class="mobile-drawer__panel" role="dialog" aria-label="移动端导航"> <div class="mobile-drawer__header"> <a href="/" class="brand-lockup" aria-label="机场笔记 (Jichang Notes) 首页"> <svg width="34" height="34" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" style="flex-shrink: 0;"> <rect width="64" height="64" rx="14" fill="#141619"></rect> <path d="M16 14H40L48 22V50C48 51.1046 47.1046 52 46 52H16C14.8954 52 14 51.1046 14 50V16C14 14.8954 14.8954 14 16 14Z" stroke="#FAF9F6" stroke-width="3" stroke-linejoin="round"></path> <path d="M40 14V22H48" stroke="#FAF9F6" stroke-width="3" stroke-linejoin="round"></path> <circle cx="24" cy="39" r="3.5" fill="#14B8A6"></circle> <circle cx="32" cy="27" r="3.5" fill="#FAF9F6"></circle> <circle cx="40" cy="38" r="3.5" fill="#E04F33"></circle> <path d="M26.2 36.2L30.1 29.8M33.9 29.8L37.8 35.2M27.5 39H36.5" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round"></path> </svg> <span class="brand-lockup__text"> <span class="brand-lockup__title-row"> <span class="brand-lockup__title">机场笔记</span> <span class="brand-lockup__en">Jichang Notes</span> </span>  </span> </a> <button type="button" class="btn btn--outline" id="close-mobile-drawer" aria-label="关闭菜单" style="padding: 6px 12px;">
+关闭
+</button> </div> <a href="/search/" class="btn btn--primary" style="width: 100%;">
+全站关键词搜索
+</a> <nav class="mobile-drawer__nav" aria-label="移动端主目录"> <div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/" class="mobile-drawer__link"> <span>首页</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 首页 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/#ranking-directory">23家机场排行榜</a><a href="/topics/">完整内容索引</a><a href="/search/">站内搜索</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/recommendations/" class="mobile-drawer__link"> <span>机场推荐与精选榜单</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 机场推荐与精选榜单 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/articles/topics/2027-airport-recommendation-guide/">2027机场推荐综合指南</a><a href="/recommendations/#budget">高性价比机场推荐</a><a href="/recommendations/#premium">IEPL与IPLC专线机场推荐</a><a href="/scenarios/">不同使用场景机场选择</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/rankings/" class="mobile-drawer__link"> <span>机场排行榜与品牌排名</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 机场排行榜与品牌排名 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/rankings/#stability">23家机场固定综合排行榜</a><a href="/articles/late-peak-stability-benchmark/">机场稳定性分析与晚高峰评估</a><a href="/reviews/#brands">机场品牌优缺点与参数横向对比</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/reviews/" class="mobile-drawer__link"> <span>23家机场深度测评中心</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 23家机场深度测评中心 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/reviews/#latest">第1–7名核心主力机场深度测评</a><a href="/reviews/#brands">第8–23名特色与进阶机场评测</a><a href="/articles/topics/airport-deep-review-methodology/">机场笔记独立测评方法论</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/pricing/" class="mobile-drawer__link"> <span>机场价格与套餐选购</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 机场价格与套餐选购 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/pricing/#monthly">机场月付套餐与年付套餐对比</a><a href="/multipliers/">机场流量倍率与实际可用成本</a><a href="/pricing/#rules">机场优惠码与退款续费须知</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/tech/" class="mobile-drawer__link"> <span>机场线路与专线技术研究</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 机场线路与专线技术研究 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/articles/iepl-iplc-bgp-architecture-guide/">IEPL与IPLC专线技术对比</a><a href="/articles/tech/domestic-bgp-multi-line-transit/">BGP多线中转与CDN容灾架构</a><a href="/articles/tech/latency-and-packet-loss-analysis/">延迟、丢包与晚高峰拥堵研究</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/clients/" class="mobile-drawer__link is-active"> <span>机场客户端使用教程</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 机场客户端使用教程 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/articles/topics/windows-airport-usage-guide/">Windows机场客户端教程</a><a href="/articles/topics/macos-airport-usage-guide/">macOS机场客户端教程</a><a href="/articles/topics/ios-airport-usage-guide/">iOS机场客户端教程</a><a href="/articles/topics/android-airport-usage-guide/">Android机场客户端教程</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/guides/" class="mobile-drawer__link"> <span>机场新手入门与选购指南</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 机场新手入门与选购指南 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/articles/topics/beginner-airport-buying-guide/">新手机场购买与首次连通流程</a><a href="/articles/guides/clash-rule-routing-practical-guide/">Clash规则分流实操指南</a><a href="/articles/guides/multi-client-subscription-backup/">多客户端订阅管理与配置备份</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/security/" class="mobile-drawer__link"> <span>机场安全与隐私保护</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 机场安全与隐私保护 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/articles/dns-leak-and-privacy-hardening/">DNS污染及DNS泄漏排查</a><a href="/articles/faq/account-risk-control-and-audit/">机场账号安全与防风控审计</a><a href="/security/#client-audit">客户端安全校验与身份隔离</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/faq/" class="mobile-drawer__link"> <span>机场常见问题与故障排查</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 机场常见问题与故障排查 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/articles/faq/subscription-and-connection-troubleshooting/">机场订阅导入失败与连接超时</a><a href="/articles/faq/account-risk-control-and-audit/">机场流量消耗异常与账号审计</a><a href="/articles/faq/payment-and-after-sales-guide/">机场支付、续费与售后处理</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/protocols/" class="mobile-drawer__link"> <span>机场协议与网络技术研究</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 机场协议与网络技术研究 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/articles/tech/vless-reality-protocol-deep-dive/">VLESS + Reality 协议解析</a><a href="/articles/tech/hysteria2-quic-protocol-deep-dive/">Hysteria2 (QUIC) 协议解析</a><a href="/articles/tech/trojan-protocol-deep-dive/">Trojan 与 Shadowsocks-2022 解析</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/multipliers/" class="mobile-drawer__link"> <span>机场流量倍率与套餐分析</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 机场流量倍率与套餐分析 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/articles/topics/airport-traffic-multiplier-analysis/">机场流量倍率计算方法</a><a href="/articles/topics/airport-pricing-tiers-research/">套餐周期与配额规划分析</a><a href="/articles/guides/clash-rule-routing-practical-guide/">分流省流与异常消耗治理</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/scenarios/" class="mobile-drawer__link"> <span>机场使用体验与场景评估</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 机场使用体验与场景评估 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/articles/topics/airport-late-peak-evaluation/">晚高峰与三网跨网体验评估</a><a href="/articles/brands/feiv-review/">4K流媒体与跨区观影场景</a><a href="/articles/brands/tiziyun-review/">远程办公、开发与家庭网关场景</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/brands/" class="mobile-drawer__link"> <span>机场品牌档案与资料库</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 机场品牌档案与资料库 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/brands/#tier1">核心主推与前七名品牌档案</a><a href="/brands/#tier2">第8–15名专线品牌档案</a><a href="/brands/#tier3">第16–23名收录品牌档案</a> </div> </div><div class="mobile-drawer__group"> <div class="mobile-drawer__row"> <a href="/ai-tools/" class="mobile-drawer__link"> <span>AI工具网络环境与客户端指南</span> </a> <button type="button" class="mobile-drawer__toggle" aria-expanded="false" aria-label="展开 AI工具网络环境与客户端指南 二级菜单">
++
+</button> </div> <div class="mobile-drawer__sub"> <a href="/ai-tools/#chat">对话型 AI 工具网络指南</a><a href="/ai-tools/#dev">AI 编程 IDE 与终端工具接入</a><a href="/articles/topics/ai-tools-and-airport-network/">AI 搜索、图像生成与分流规范</a> </div> </div> </nav> <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-hairline); font-size: 0.82rem; color: var(--ink-muted);"> <div><a href="/articles/">全部文章归档</a> · <a href="/topics/">内容索引</a></div> <div style="margin-top: 4px;">https://jichangbj.top</div> </div> </div> </div> <script>
+  // 1. Mobile Drawer & Accordion Sub-menus
+  (function () {
+    var openBtn = document.getElementById('open-mobile-drawer');
+    var closeBtn = document.getElementById('close-mobile-drawer');
+    var drawer = document.getElementById('mobile-drawer');
+
+    function toggleDrawer(open) {
+      if (!drawer || !openBtn) return;
+      drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      openBtn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    if (openBtn) openBtn.addEventListener('click', function () { toggleDrawer(true); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { toggleDrawer(false); });
+    if (drawer) {
+      drawer.addEventListener('click', function (e) {
+        if (e.target === drawer) toggleDrawer(false);
+      });
+    }
+
+    document.querySelectorAll('.mobile-drawer__toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var group = btn.closest('.mobile-drawer__group');
+        if (!group) return;
+        var expanded = group.classList.toggle('is-expanded');
+        btn.setAttribute('aria-expanded', String(expanded));
+        btn.textContent = expanded ? '−' : '+';
+      });
+    });
+
+    // 2. Priority+ Adaptive Desktop/Tablet Nav
+    var navInner = document.getElementById('nav-rail-inner');
+    var navList = document.getElementById('nav-rail-list');
+    var navMore = document.getElementById('nav-more');
+    var navMoreBtn = document.getElementById('nav-more-btn');
+    var overflowHost = document.getElementById('nav-more-overflow');
+
+    function layoutPriorityNav() {
+      if (!navInner || !navList || !navMore || !navMoreBtn || !overflowHost) return;
+      if (window.innerWidth <= 767) return;
+
+      var items = Array.prototype.slice.call(navList.querySelectorAll('.nav-rail__item'));
+      items.forEach(function (li) { li.classList.remove('is-overflowed'); });
+      overflowHost.innerHTML = '';
+
+      var moreWidth = navMore.getBoundingClientRect().width || 88;
+      var available = navInner.clientWidth - moreWidth - 16;
+
+      var used = 0;
+      var overflowed = [];
+
+      for (var i = 0; i < items.length; i++) {
+        var li = items[i];
+        var w = li.getBoundingClientRect().width;
+        if (used + w <= available) {
+          used += w;
+        } else {
+          overflowed.push(li);
+        }
+      }
+
+      var hasActiveInMore = false;
+      if (overflowed.length > 0) {
+        var divider = document.createElement('div');
+        divider.className = 'nav-more__divider';
+        divider.textContent = '更多主栏目';
+        overflowHost.appendChild(divider);
+
+        for (var j = 0; j < overflowed.length; j++) {
+          var oli = overflowed[j];
+          oli.classList.add('is-overflowed');
+          var link = oli.querySelector('a');
+          if (link) {
+            var clone = link.cloneNode(true);
+            clone.className = 'nav-more__link' + (link.classList.contains('is-active') ? ' is-active' : '');
+            clone.setAttribute('role', 'menuitem');
+            if (link.classList.contains('is-active')) hasActiveInMore = true;
+            overflowHost.appendChild(clone);
+          }
+        }
+      }
+
+      navMoreBtn.classList.toggle('is-active', hasActiveInMore);
+    }
+
+    if (navMoreBtn) {
+      navMoreBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = navMore && navMore.classList.toggle('is-open');
+        navMoreBtn.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (navMore && !navMore.contains(e.target)) {
+        navMore.classList.remove('is-open');
+        if (navMoreBtn) navMoreBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    if (typeof ResizeObserver !== 'undefined' && navInner) {
+      new ResizeObserver(function () { layoutPriorityNav(); }).observe(navInner);
+    }
+    window.addEventListener('resize', layoutPriorityNav);
+    layoutPriorityNav();
+  })();
+</script> <main>  <div class="reading-progress" id="reading-progress" aria-hidden="true"></div> <script type="module">const e=document.getElementById("reading-progress");function n(){if(!e)return;const o=window.scrollY,t=document.documentElement.scrollHeight-window.innerHeight,s=t>0?Math.min(100,Math.max(0,o/t*100)):0;e.style.width=`${s}%`}window.addEventListener("scroll",n,{passive:!0});n();</script> <article class="container" style="padding-top: 28px;"> <nav class="breadcrumbs" aria-label="面包屑导航"> <a href="/">首页</a>  <span aria-hidden="true">/</span> <a href="/clients/">AI工具与客户端</a> <span aria-hidden="true">/</span> <span aria-current="page">Windows · Clash Verge Rev</span> </nav> <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://jichangbj.top"},{"@type":"ListItem","position":2,"name":"AI工具与客户端","item":"https://jichangbj.top/clients/"},{"@type":"ListItem","position":3,"name":"Windows · Clash Verge Rev"}]}</script> <header style="max-width: 860px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 2px solid var(--border-ink);"> <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;"> <span class="tag tag--teal">Windows 客户端教程</span> <span class="tag">Mihomo (Meta)</span> <span class="tag">开源免费 GPL-3.0</span> <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);">
+阅读约 12 分钟 </span> </div> <h1 style="font-family: var(--font-serif); font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.25; margin: 0 0 12px;"> Clash Verge Rev Windows 完整配置教程：从下载校验到 TUN 模式与分流实战 </h1> <p style="font-size: 1.02rem; color: var(--ink-secondary); margin: 0;"> 详尽的 Windows 端 Clash Verge Rev 使用指南，涵盖 GitHub 官方下载与 SHA256 校验、系统代理与 TUN 虚拟网卡配置、订阅导入、规则与分流覆写及常见故障排查。 </p> </header> <div class="article-layout"> <div class="prose card" style="padding: clamp(20px, 3vw, 34px);"> <h2 id="1-软件定位与适用平台">1. 软件定位与适用平台</h2>
+<p><strong>Clash Verge Rev</strong> 是基于 Tauri 框架与 Rust 构建的开源跨平台代理客户端，也是目前原版 Clash Verge 停止维护后社区接力最活跃、迭代最稳定的继任分支。它默认集成 <strong>Mihomo（原 Clash.Meta）</strong> 内核，支持 VLESS（含 Reality / Vision）、VMess、Trojan、Shadowsocks、Hysteria2、TUIC 等现代主流传输协议，同时兼容传统 Clash YAML 订阅格式。</p>
+<p>在 Windows 平台上，Clash Verge Rev 相比早期基于 Electron 的 Clash for Windows 具备显著的内存占用优势（通常控制在 80MB–150MB 左右）与更现代化的交互界面。它全面支持 <strong>Windows 10（1809 及以上）</strong> 与 <strong>Windows 11</strong> 的 x64（64 位）及 ARM64 架构设备，并提供安装版（<code>setup.exe</code>）与免安装绿色便携版（<code>portable</code>）两种分发形态。对于同时需要系统级代理与全局虚拟网卡（TUN 模式）接管的桌面用户而言，它是当前 Windows 环境下的首选客户端之一。</p>
+<h2 id="2-下载渠道及安全检查">2. 下载渠道及安全检查</h2>
+<p>代理客户端涉及系统网络流量接管与本地权限提升，因此<strong>绝对禁止从搜索引擎广告、第三方网盘或不明论坛下载所谓“汉化版”“破解版”或“内置节点版”</strong>。这些非官方打包程序极易被植入窃密木马、劫持剪贴板或篡改本地路由。</p>
+<h3 id="21-官方唯一可信来源">2.1 官方唯一可信来源</h3>
+<ul>
+<li><strong>GitHub 官方仓库</strong>：<code>https://github.com/clash-verge-rev/clash-verge-rev/releases</code></li>
+<li>若本地尚未建立代理环境、访问 GitHub Releases 较慢，可由可信的机场服务商后台提供的官方镜像页或文档中核对哈希值后再下载；例如在 <a href="/brands/shandianshu/">闪电鼠品牌评测与节点接入指南</a> 中，通常会同步说明适配客户端的版本建议。</li>
+</ul>
+<h3 id="22-版本命名与安全校验">2.2 版本命名与安全校验</h3>
+<p>进入 Releases 页面后，Windows 用户常见安装包命名规则如下：</p>
+<ul>
+<li><code>Clash.Verge_x.x.x_x64-setup.exe</code>：标准 64 位 Windows 安装程序（推荐绝大多数用户）。</li>
+<li><code>Clash.Verge_x.x.x_arm64-setup.exe</code>：适用于高通骁龙等 ARM64 架构 Windows 笔记本。</li>
+<li><code>Clash.Verge_x.x.x_x64_portable.zip</code>：绿色免安装压缩包，适合 U 盘随身携带或在受限权限环境下运行。</li>
+</ul>
+<p>下载完成后，建议在 Windows PowerShell 中执行以下命令校验 SHA256 哈希值，并与 GitHub Release 页面公布的 <code>checksums</code> 或 <code>sha256</code> 文件逐字比对：</p>
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="powershell"><code><span class="line"><span style="color:#005CC5">Get-FileHash</span><span style="color:#24292E"> .\</span><span style="color:#005CC5">Clash.Verge_x.x.x_x64-setup.exe</span><span style="color:#D73A49"> -</span><span style="color:#24292E">Algorithm SHA256</span></span></code></pre>
+<p>只有哈希值完全一致，才能确认安装包在传输过程中未被篡改或投毒。</p>
+<h2 id="3-安装步骤">3. 安装步骤</h2>
+<ol>
+<li><strong>前置依赖检查</strong>：Clash Verge Rev 基于系统自带的 WebView2 渲染界面。Windows 11 默认已预装 WebView2；若在 Windows 10 上启动白屏或提示缺少组件，请前往微软官网下载安装 <strong>Microsoft Edge WebView2 Runtime（常青版独立安装程序）</strong>。</li>
+<li><strong>执行安装</strong>：双击 <code>.exe</code> 安装包。如果弹出 Windows Defender SmartScreen“已保护你的电脑”提示，点击<strong>更多信息 -> 仍要运行</strong>（前提是已完成上一步 SHA256 校验）。</li>
+<li><strong>选择安装路径</strong>：建议保持默认路径或安装至非系统盘的纯英文目录（例如 <code>D:\Tools\ClashVergeRev</code>），避免路径中出现中文或特殊字符导致内核权限脚本执行异常。</li>
+<li><strong>安装服务模式（Service Mode）</strong>：首次启动后，若计划使用 <strong>TUN 模式</strong>（接管不支持系统代理的终端工具、游戏或桌面应用流量），建议在左侧导航栏进入 <strong>设置（Settings）-> Clash 设置 -> 服务模式（Service Mode）</strong>，点击“安装”。此时系统会弹出 UAC 管理员权限确认框，允许后即可在后台注册系统服务，避免每次开启 TUN 都需要手动以管理员身份启动客户端。</li>
+</ol>
+<h2 id="4-订阅导入">4. 订阅导入</h2>
+<p>获得机场服务商提供的 Clash 订阅链接（通常以 <code>https://</code> 开头）后，可通过以下两种方式导入配置：</p>
+<h3 id="41-一键导入url-拉取">4.1 一键导入（URL 拉取）</h3>
+<ol>
+<li>打开 Clash Verge Rev，点击左侧菜单栏的 <strong>订阅（Profiles）</strong>。</li>
+<li>在顶部的输入框中粘贴你的 Clash 订阅链接，点击右侧的 <strong>导入（Import）</strong> 按钮。</li>
+<li>导入成功后，列表下方会出现对应的配置卡片。点击卡片使其处于选中激活状态（卡片边框高亮）。</li>
+<li>建议点击卡片右下角的更新图标，或右键选择 <strong>编辑信息</strong>，开启 <strong>自动更新（Update Interval）</strong>，一般设置为 <code>1440</code> 分钟（24 小时）或 <code>720</code> 分钟（12 小时），以便及时同步服务商新增或调整的落地节点。</li>
+</ol>
+<h3 id="42-本地文件导入与常见报错">4.2 本地文件导入与常见报错</h3>
+<p>如果当前网络无法直接拉取远程订阅，可在浏览器中下载订阅对应的 <code>.yaml</code> 配置文件，随后将其直接拖拽进 <strong>订阅（Profiles）</strong> 窗口即可完成本地导入。若导入时提示 <code>failed to fetch</code> 或 SSL 证书错误，请检查本地系统时间是否准确，或确认是否已有旧版代理软件残留占用了系统代理导致无法直连订阅域名。</p>
+<h2 id="5-节点配置">5. 节点配置</h2>
+<p>导入订阅并激活配置文件后，切换到左侧 <strong>代理（Proxies）</strong> 页面即可管理所有可用节点：</p>
+<ol>
+<li><strong>节点组选择</strong>：大多数机场配置会按地区或用途划分为 <code>自动选择（Auto）</code>、<code>故障转移（Fallback）</code>、<code>节点选择（Proxy）</code> 以及流媒体/AI 专属分组。点击对应分组即可展开节点列表。</li>
+<li><strong>延迟测试（测速）</strong>：点击节点分组右上角的闪电图标（延迟测试），客户端会向预设的测试 URL（通常为 <code>http://www.gstatic.com/generate_204</code>）发起轻量级连接测试。需注意：<strong>延迟数值（ms）仅代表当前本地到落地节点的握手响应速度，不等同于实际下载带宽</strong>。若显示 <code>Timeout</code>，可能是节点临时维护或本地防火墙拦截，建议多测一次或切换备用协议节点。</li>
+<li><strong>启用系统代理</strong>：回到 <strong>设置（Settings）</strong> 页面，开启 <strong>系统代理（System Proxy）</strong> 开关。此时浏览器（Chrome、Edge 等）及遵循 Windows 系统代理设置的应用流量将自动通过本地混合端口（默认 <code>7897</code>）转发。</li>
+</ol>
+<h2 id="6-规则模式">6. 规则模式</h2>
+<p>Clash Verge Rev 顶部或代理页上方提供三种核心出站模式，理解其差异是避免流量浪费与访问异常的关键：</p>
+<ul>
+<li><strong>规则（Rule）模式（日常推荐）</strong>：严格按照配置文件中的路由规则执行分流。国内域名、国内 IP 段（CN GeoIP）及局域网地址直连（DIRECT），境外服务走代理节点，广告或追踪域名可被拦截（REJECT）。</li>
+<li><strong>全局（Global）模式</strong>：除局域网保留地址外，几乎所有流量均强制通过 <code>GLOBAL</code> 策略组指定的节点转发。仅建议在特定规则缺失、临时排查某网站是否因分流失效而无法打开时使用；长期开启会导致访问国内网站速度变慢且消耗大量机场流量。</li>
+<li><strong>直连（Direct）模式</strong>：所有请求均绕过代理节点直接发出，相当于临时关闭代理加速但保留客户端在后台运行，适合纯本地局域网调试或对延迟极度敏感的国内在线游戏。</li>
+</ul>
+<p>关于代理协议底层握手与内核转发逻辑的更多原理，可进一步阅读 <a href="/tech/">协议与网络架构技术专栏</a>。</p>
+<h2 id="7-分流设置">7. 分流设置</h2>
+<p>在现代工作流中，精细化分流不仅能节省套餐流量，还能提升特定业务（如 AI 工具、代码仓库、流媒体）的稳定性。</p>
+<h3 id="71-利用-profiles-override覆写自定义规则">7.1 利用 Profiles Override（覆写）自定义规则</h3>
+<p>Clash Verge Rev 支持在不修改机场原始订阅的前提下，通过 <strong>全局扩展覆写（Global Extend Script / Config）</strong> 注入自定义规则：</p>
+<ol>
+<li>进入 <strong>订阅（Profiles）</strong> 页面，点击顶部或右键菜单中的 <strong>全局扩展规则</strong>。</li>
+<li>你可以添加 <code>DOMAIN-SUFFIX</code> 或 <code>PROCESS-NAME</code> 规则。例如，强制某个命令行工具或指定域名走特定分组：
+<pre class="astro-code github-light" style="background-color:#fff;color:#24292e; overflow-x: auto; white-space: pre-wrap; word-wrap: break-word;" tabindex="0" data-language="yaml"><code><span class="line"><span style="color:#22863A">rules</span><span style="color:#24292E">:</span></span>
+<span class="line"><span style="color:#24292E">  - </span><span style="color:#032F62">DOMAIN-SUFFIX,openai.com,AI-Nodes</span></span>
+<span class="line"><span style="color:#24292E">  - </span><span style="color:#032F62">DOMAIN-SUFFIX,anthropic.com,AI-Nodes</span></span>
+<span class="line"><span style="color:#24292E">  - </span><span style="color:#032F62">PROCESS-NAME,git.exe,Proxy</span></span></code></pre>
+</li>
+<li>需注意：机场服务商通常不保证单个节点能够访问所有地区限定服务或全部 AI 平台，若遇访问受限，应结合服务商提供的节点分组说明进行调整，并在遇到高频验证时适当切换稳定落地节点。</li>
+</ol>
+<h3 id="72-系统代理与-tun-模式的配合">7.2 系统代理与 TUN 模式的配合</h3>
+<p>许多开发工具（如 <code>curl</code>、<code>git</code>、Docker、WSL2 以及部分 UWP 应用或游戏客户端）并不读取 Windows 系统代理设置。此时需在 <strong>设置（Settings）</strong> 中开启 <strong>TUN 模式（虚拟网卡模式）</strong>。开启后，Clash Verge Rev 会在系统中创建一块虚拟网卡（通常基于 <code>wintun.dll</code>），直接接管三层 IP 数据包。建议同时在 <strong>TUN 设置</strong> 中将堆栈模式（Stack）设为 <code>Mixed</code> 或 <code>System</code>，并开启 <strong>严格路由（Strict Route）</strong> 以防止 DNS 泄漏。</p>
+<h2 id="8-常见故障排查">8. 常见故障排查</h2>
+<table>
+<thead>
+<tr>
+<th align="left">故障现象</th>
+<th align="left">可能原因</th>
+<th align="left">排查与解决步骤</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><strong>开启代理后浏览器打不开任何网页</strong></td>
+<td align="left">端口冲突或系统代理残留</td>
+<td align="left">检查设置中混合端口（默认 <code>7897</code>）是否被其他软件占用；尝试关闭再重新打开“系统代理”；检查 Windows“网络和 Internet -> 代理”设置是否指向 <code>127.0.0.1:7897</code>。</td>
+</tr>
+<tr>
+<td align="left"><strong>网页能打开但终端/Git/WSL 无法连接</strong></td>
+<td align="left">未开启 TUN 模式或未设置环境变量</td>
+<td align="left">安装服务模式后开启 <strong>TUN 模式</strong>；若暂不开 TUN，可在 PowerShell 中手动配置 <code>HTTP_PROXY</code> 与 <code>HTTPS_PROXY</code> 指向 <code>http://127.0.0.1:7897</code>。</td>
+</tr>
+<tr>
+<td align="left"><strong>订阅更新失败（Timeout / 403）</strong></td>
+<td align="left">本地网络阻断订阅域名或 UA 被拦截</td>
+<td align="left">尝试开启现有可用节点后再点击更新订阅；检查机场官网是否更换了新订阅域名；若服务商校验 User-Agent，可在订阅设置中保持默认 <code>clash-verge</code> UA。</td>
+</tr>
+<tr>
+<td align="left"><strong>开启 TUN 后局域网打印机/NAS 失联</strong></td>
+<td align="left">局域网网段被错误路由至代理</td>
+<td align="left">确保规则中包含 <code>IP-CIDR,192.168.0.0/16,DIRECT</code> 与 <code>IP-CIDR,10.0.0.0/8,DIRECT</code>，或在系统代理忽略列表（Bypass）中保留内网地址段。</td>
+</tr>
+</tbody>
+</table>
+<p>更多通用排错流程可参考 <a href="/faq/">常见问题汇总（FAQ）</a>。</p>
+<h2 id="9-隐私及安全注意事项">9. 隐私及安全注意事项</h2>
+<ol>
+<li><strong>防范 DNS 泄漏</strong>：即使流量走了代理，如果系统仍向本地运营商 DNS 发送明文解析请求，依然会暴露访问意图。建议在配置文件的 <code>dns</code> 模块中启用 <strong>Fake-IP</strong> 模式并配置可信的 DoH（DNS over HTTPS）上游服务器，同时配合 <a href="/security/">安全与隐私加固指南</a> 中的检测方法进行自查。</li>
+<li><strong>禁止随意开启“允许局域网连接（Allow LAN）”</strong>：除非你明确需要将本机作为局域网内手机、游戏机或另一台电脑的网关代理，否则在公共 Wi-Fi（如咖啡厅、酒店、机场）环境下务必关闭 <strong>Allow LAN</strong>，防止同网段陌生设备扫描并白嫖你的代理端口。</li>
+<li><strong>保护本地配置文件与 WebUI 端口</strong>：Clash Verge Rev 提供的外部控制接口（External Controller，默认 <code>127.0.0.1:9097</code>）应始终绑定在 <code>127.0.0.1</code> 回环地址上，若设置了自定义接口地址，务必配置高强度 <code>secret</code> 密钥。</li>
+</ol>
+<h2 id="10-常见问题faq">10. 常见问题（FAQ）</h2>
+<p><strong>Q1：Clash Verge Rev 和原版 Clash Verge、Clash for Windows 有什么区别？</strong><br>
+A：Clash for Windows 已于 2023 年底停止维护，且基于旧版 Clash 内核，不支持 Reality、Hysteria2 等新协议；原版 Clash Verge 也已停更。Clash Verge Rev 是目前最活跃的开源社区维护版本，内置最新的 Mihomo 内核，安全性与协议兼容性均处于第一梯队。</p>
+<p><strong>Q2：开启 TUN 模式后，电脑休眠唤醒经常断网怎么办？</strong><br>
+A：部分 Windows 网卡驱动在睡眠唤醒后会导致虚拟网卡状态异常。可在 Clash Verge Rev 的 <strong>TUN 设置</strong> 中尝试切换堆栈类型（如从 <code>System</code> 切换为 <code>gVisor</code> 或 <code>Mixed</code>），或者在睡眠前临时关闭 TUN、唤醒后重开。</p>
+<p><strong>Q3：为什么测试延迟很低（比如 30ms），但看视频依然卡顿？</strong><br>
+A：30ms 往往只是本地到机场国内入口中转机（如 IEPL/BGP 入口）的延迟，而非到最终目标网站的真实吞吐能力。卡顿可能源于晚高峰国际出口拥塞、落地服务器带宽不足或节点被限速，建议切换其他地区或不同传输协议的节点测试实际下载速度。</p>
+<p><strong>Q4：更新 Clash Verge Rev 新版本时，需要卸载旧版本吗？</strong><br>
+A：不需要。直接下载新版 <code>-setup.exe</code> 覆盖安装即可，原有的订阅列表、节点配置与覆写脚本均保存在用户数据目录（<code>%APPDATA%\io.github.clash-verge-rev.clash-verge-rev</code>）中，升级后会自动保留。</p> </div> <aside class="toc-box" aria-label="文章目录"><h2 class="toc-box__title">本文目录导览</h2><ul class="toc-list"><li><a href="#1-软件定位与适用平台">1. 软件定位与适用平台</a></li><li><a href="#2-下载渠道及安全检查">2. 下载渠道及安全检查</a></li><li class="toc-list__item--h3"><a href="#21-官方唯一可信来源">2.1 官方唯一可信来源</a></li><li class="toc-list__item--h3"><a href="#22-版本命名与安全校验">2.2 版本命名与安全校验</a></li><li><a href="#3-安装步骤">3. 安装步骤</a></li><li><a href="#4-订阅导入">4. 订阅导入</a></li><li class="toc-list__item--h3"><a href="#41-一键导入url-拉取">4.1 一键导入（URL 拉取）</a></li><li class="toc-list__item--h3"><a href="#42-本地文件导入与常见报错">4.2 本地文件导入与常见报错</a></li><li><a href="#5-节点配置">5. 节点配置</a></li><li><a href="#6-规则模式">6. 规则模式</a></li><li><a href="#7-分流设置">7. 分流设置</a></li><li class="toc-list__item--h3"><a href="#71-利用-profiles-override覆写自定义规则">7.1 利用 Profiles Override（覆写）自定义规则</a></li><li class="toc-list__item--h3"><a href="#72-系统代理与-tun-模式的配合">7.2 系统代理与 TUN 模式的配合</a></li><li><a href="#8-常见故障排查">8. 常见故障排查</a></li><li><a href="#9-隐私及安全注意事项">9. 隐私及安全注意事项</a></li><li><a href="#10-常见问题faq">10. 常见问题（FAQ）</a></li></ul></aside> </div> </article>  </main> <footer class="site-footer"> <div class="container"> <div class="footer-grid"> <!-- 第一栏：品牌与研究定位 --> <div class="footer-brand-card"> <div style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em;"> 机场笔记 · <span style="font-family: var(--font-mono); font-size: 0.88rem; color: #14b8a6;">Jichang Notes</span> </div> <ul class="footer-brand-pillars"> <li>独立机场评测与资料研究平台</li> <li>机场推荐与选购参考</li> <li>机场线路及技术研究</li> </ul> <p style="color: #94a3b8; font-size: 0.83rem; margin: 0 0 12px; line-height: 1.6; max-width: 340px;">
+坚持透明化区分商家公开参数与实测验证数据，不虚构未测跑分，商业合作入口均标注 <code>sponsored nofollow</code>。
+</p> <div style="font-family: var(--font-mono); font-size: 0.78rem; color: #cbd5e1;">
+官网域名：<a href="/" style="color: #14b8a6; text-decoration: underline;">https://jichangbj.top</a> </div> </div> <!-- 第二至五栏：推荐榜单 / 价格线路 / 新手技术 / 品牌信息 --> <div class="footer-col-group is-open"> <h3 class="footer-heading">机场推荐与榜单</h3> <button type="button" class="footer-col-toggle" aria-expanded="true"> <span>机场推荐与榜单</span> <span aria-hidden="true">−</span> </button> <ul class="footer-links"> <li> <a href="/articles/topics/2027-airport-recommendation-guide/">2027机场推荐指南</a> </li><li> <a href="/rankings/">机场排行榜</a> </li><li> <a href="/recommendations/">23家机场推荐矩阵</a> </li><li> <a href="/reviews/">机场品牌深度评测</a> </li><li> <a href="/brands/shandianshu/">主推品牌档案</a> </li><li> <a href="/guides/">机场综合选购指南</a> </li> </ul> </div><div class="footer-col-group"> <h3 class="footer-heading">价格与线路研究</h3> <button type="button" class="footer-col-toggle" aria-expanded="false"> <span>价格与线路研究</span> <span aria-hidden="true">+</span> </button> <ul class="footer-links"> <li> <a href="/pricing/">机场价格与套餐对比</a> </li><li> <a href="/articles/iepl-iplc-bgp-architecture-guide/">IEPL与IPLC专线解析</a> </li><li> <a href="/multipliers/">机场流量倍率分析</a> </li><li> <a href="/articles/topics/airport-route-stability-analysis/">机场线路稳定性研究</a> </li><li> <a href="/articles/tech/latency-and-packet-loss-analysis/">机场测速与延迟分析</a> </li><li> <a href="/articles/late-peak-stability-benchmark/">晚高峰网络表现研究</a> </li> </ul> </div><div class="footer-col-group"> <h3 class="footer-heading">新手使用与技术指南</h3> <button type="button" class="footer-col-toggle" aria-expanded="false"> <span>新手使用与技术指南</span> <span aria-hidden="true">+</span> </button> <ul class="footer-links"> <li> <a href="/articles/topics/beginner-airport-buying-guide/">新手机场选购教程</a> </li><li> <a href="/articles/topics/windows-airport-usage-guide/">Windows客户端教程</a> </li><li> <a href="/articles/topics/macos-airport-usage-guide/">macOS客户端教程</a> </li><li> <a href="/articles/topics/ios-airport-usage-guide/">iOS客户端教程</a> </li><li> <a href="/articles/topics/android-airport-usage-guide/">Android客户端教程</a> </li><li> <a href="/clients/">Clash与小火箭使用指南</a> </li><li> <a href="/articles/faq/subscription-and-connection-troubleshooting/">机场连接故障排查</a> </li> </ul> </div><div class="footer-col-group"> <h3 class="footer-heading">品牌与网站信息</h3> <button type="button" class="footer-col-toggle" aria-expanded="false"> <span>品牌与网站信息</span> <span aria-hidden="true">+</span> </button> <ul class="footer-links"> <li> <a href="/about/">关于机场笔记</a> </li><li> <a href="/brands/">23家机场品牌资料库</a> </li><li> <a href="/faq/">常见问题</a> </li><li> <a href="/disclosure/">商业合作与推广披露</a> </li><li> <a href="/articles/">全站文章索引</a> </li> </ul> </div> </div> <div class="footer-bottom"> <span>© 2026 机场笔记 (Jichang Notes). 独立机场评测与资料研究平台 · 仅供网络技术研究与选型参考。</span> <span><a href="/disclosure/" style="text-decoration: underline;">商业合作与推广披露</a> · <a href="/about/" style="text-decoration: underline;">关于机场笔记</a></span> </div> </div> </footer> <script>
+  (function () {
+    document.querySelectorAll('.footer-col-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var group = btn.closest('.footer-col-group');
+        if (!group) return;
+        var isOpen = group.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        var icon = btn.querySelector('span:last-child');
+        if (icon) icon.textContent = isOpen ? '−' : '+';
+      });
+    });
+  })();
+</script> <div class="search-modal" id="search-modal" aria-hidden="true" data-astro-cid-qk3db3zz> <div class="search-modal__dialog" role="dialog" aria-label="站内搜索" data-astro-cid-qk3db3zz> <div class="search-modal__input-row" data-astro-cid-qk3db3zz> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" data-astro-cid-qk3db3zz> <circle cx="11" cy="11" r="8" data-astro-cid-qk3db3zz></circle> <path d="m21 21-4.3-4.3" data-astro-cid-qk3db3zz></path> </svg> <input type="search" id="search-modal-input" placeholder="输入关键词（如：IEPL、ChatGPT、DNS、极光专线）..." autocomplete="off" data-astro-cid-qk3db3zz> <button type="button" id="close-search-modal" class="btn btn--outline" style="padding: 4px 10px; font-size: 0.8rem;" data-astro-cid-qk3db3zz>
+ESC
+</button> </div> <div id="search-modal-results" class="search-modal__results" data-astro-cid-qk3db3zz> <div class="search-modal__empty" data-astro-cid-qk3db3zz>输入关键词即时检索全站文章、品牌档案与专题栏目，或前往 <a href="/search/" style="color: var(--accent-teal); text-decoration: underline;" data-astro-cid-qk3db3zz>完整搜索页</a>。</div> </div> </div> </div>  <script type="module">const s=document.getElementById("search-modal"),l=document.getElementById("open-search-modal"),u=document.getElementById("close-search-modal"),i=document.getElementById("search-modal-input"),n=document.getElementById("search-modal-results");let a=null;async function o(){return a||(a=await(await fetch("/search-index.json")).json(),a)}function d(){s&&(s.classList.add("is-open"),s.setAttribute("aria-hidden","false"),setTimeout(()=>i?.focus(),40),o())}function r(){s&&(s.classList.remove("is-open"),s.setAttribute("aria-hidden","true"))}l?.addEventListener("click",d);u?.addEventListener("click",r);s?.addEventListener("click",e=>{e.target===s&&r()});document.addEventListener("keydown",e=>{(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"?(e.preventDefault(),d()):e.key==="Escape"&&r()});i?.addEventListener("input",async()=>{if(!n)return;const e=i.value.trim().toLowerCase();if(!e){n.innerHTML='<div class="search-modal__empty">输入关键词即时检索全站文章、品牌档案与专题栏目，或前往 <a href="/search/" style="color: var(--accent-teal); text-decoration: underline;">完整搜索页</a>。</div>';return}const c=(await o()).filter(t=>`${t.title} ${t.description} ${t.category} ${t.tags.join(" ")}`.toLowerCase().includes(e)).slice(0,12);if(c.length===0){n.innerHTML=`<div class="search-modal__empty">未找到与「${e}」相关的结果。</div>`;return}n.innerHTML=c.map(t=>`
+      <a class="search-result-item" href="${t.url}">
+        <div class="search-result-item__meta">${t.category}</div>
+        <div class="search-result-item__title">${t.title}</div>
+        <div class="search-result-item__desc">${t.description}</div>
+      </a>`).join("")});</script> <script>(function(){const fileRootPrefix = "../../";
+
+      if (window.location.protocol === 'file:') {
+        document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+          var raw = a.getAttribute('href');
+          if (!raw || raw.startsWith('//')) return;
+          var parts = raw.split('#');
+          var pathAndQuery = parts[0];
+          var hash = parts.length > 1 ? '#' + parts[1] : '';
+          var qIdx = pathAndQuery.indexOf('?');
+          var p = qIdx !== -1 ? pathAndQuery.slice(0, qIdx) : pathAndQuery;
+          var query = qIdx !== -1 ? pathAndQuery.slice(qIdx) : '';
+          var clean = p.replace(/^\/+/, '');
+          if (!clean) {
+            a.setAttribute('href', fileRootPrefix + 'index.html' + query + hash);
+          } else if (clean.endsWith('/')) {
+            a.setAttribute('href', fileRootPrefix + clean + 'index.html' + query + hash);
+          } else if (/\.[a-z0-9]+$/i.test(clean)) {
+            a.setAttribute('href', fileRootPrefix + clean + query + hash);
+          } else {
+            a.setAttribute('href', fileRootPrefix + clean + '/index.html' + query + hash);
+          }
+        });
+      }
+    })();</script> </body> </html>

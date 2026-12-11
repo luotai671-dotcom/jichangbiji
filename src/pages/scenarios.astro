@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { EXTRA_TOPICS_NAV } from '@data/navigation';
+
+const nav = EXTRA_TOPICS_NAV.find((n) => n.id === 'scenarios')!;
+const scenArticles = (await getCollection('articles'))
+  .filter((a) =>
+    a.id.includes('late-peak') ||
+    a.id.includes('latency') ||
+    a.id.includes('stability') ||
+    a.id.includes('feiv') ||
+    a.id.includes('tiziyun') ||
+    a.id.includes('shanyue') ||
+    a.id.includes('yunjiexian') ||
+    a.id.includes('xingdaomeng')
+  )
+  .slice(0, 9);
+---
+
+<BaseLayout
+  title="机场使用体验与场景评估：晚高峰、流媒体、远程开发与漫游"
+  description="机场笔记体验评估专栏：围绕晚高峰拥塞、节点延迟与丢包、4K 流媒体、OpenWrt 软路由及移动跨网漫游的场景化体验评估。"
+  keywords={['机场使用体验', '机场稳定性分析', '机场晚高峰稳定性分析', '机场节点延迟与丢包']}
+  activeNav="rankings"
+>
+  <ChannelHeader nav={nav} headline="机场使用体验与多场景实战评估" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 36px;">
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">场景化评估与实测方法文章（{scenArticles.length} 篇）</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        {scenArticles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

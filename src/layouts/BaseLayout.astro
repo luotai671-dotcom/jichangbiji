@@ -1,0 +1,78 @@
+---
+import SEO from '@components/SEO.astro';
+import Header from '@components/Header.astro';
+import Footer from '@components/Footer.astro';
+import SearchModal from '@components/SearchModal.astro';
+import '@styles/global.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string[];
+  activeNav?: string;
+  type?: 'website' | 'article' | 'brand';
+  pubDate?: Date;
+  updatedDate?: Date;
+  author?: string;
+  noindex?: boolean;
+  brandMeta?: {
+    name: string;
+    price: string;
+    routeType: string;
+    protocol: string;
+  };
+}
+
+const props = Astro.props;
+const pathSegments = Astro.url.pathname.split('/').filter(Boolean);
+const fileRootPrefix = pathSegments.length === 0 ? './' : '../'.repeat(pathSegments.length);
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <SEO
+      title={props.title}
+      description={props.description}
+      keywords={props.keywords}
+      type={props.type}
+      pubDate={props.pubDate}
+      updatedDate={props.updatedDate}
+      author={props.author}
+      noindex={props.noindex}
+      brandMeta={props.brandMeta}
+    />
+  </head>
+  <body>
+    <Header activeNav={props.activeNav} />
+    <main>
+      <slot />
+    </main>
+    <Footer />
+    <SearchModal />
+    <script is:inline define:vars={{ fileRootPrefix }}>
+      if (window.location.protocol === 'file:') {
+        document.querySelectorAll('a[href^="/"]').forEach(function (a) {
+          var raw = a.getAttribute('href');
+          if (!raw || raw.startsWith('//')) return;
+          var parts = raw.split('#');
+          var pathAndQuery = parts[0];
+          var hash = parts.length > 1 ? '#' + parts[1] : '';
+          var qIdx = pathAndQuery.indexOf('?');
+          var p = qIdx !== -1 ? pathAndQuery.slice(0, qIdx) : pathAndQuery;
+          var query = qIdx !== -1 ? pathAndQuery.slice(qIdx) : '';
+          var clean = p.replace(/^\/+/, '');
+          if (!clean) {
+            a.setAttribute('href', fileRootPrefix + 'index.html' + query + hash);
+          } else if (clean.endsWith('/')) {
+            a.setAttribute('href', fileRootPrefix + clean + 'index.html' + query + hash);
+          } else if (/\.[a-z0-9]+$/i.test(clean)) {
+            a.setAttribute('href', fileRootPrefix + clean + query + hash);
+          } else {
+            a.setAttribute('href', fileRootPrefix + clean + '/index.html' + query + hash);
+          }
+        });
+      }
+    </script>
+  </body>
+</html>

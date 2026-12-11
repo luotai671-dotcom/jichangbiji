@@ -1,0 +1,152 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import TOC from '@components/TOC.astro';
+import ReadingProgress from '@components/ReadingProgress.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { PRIMARY_NAV } from '@data/navigation';
+
+export async function getStaticPaths() {
+  const articles = (await getCollection('articles')).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id)
+  );
+  return articles.map((article, idx) => ({
+    params: { slug: article.id },
+    props: {
+      article,
+      prevArticle: idx > 0 ? articles[idx - 1] : null,
+      nextArticle: idx < articles.length - 1 ? articles[idx + 1] : null,
+    },
+  }));
+}
+
+const { article, prevArticle, nextArticle } = Astro.props;
+const { Content, headings } = await render(article);
+const { title, description, pubDate, updatedDate, category, categoryName, tags, keywords, author, readingTime } =
+  article.data;
+
+const categoryNav = PRIMARY_NAV.find((n) => n.categorySlug === category);
+const allArticles = await getCollection('articles');
+const relatedArticles = allArticles
+  .filter((a) => a.id !== article.id)
+  .sort((a, b) => {
+    const aSame = a.data.category === category ? 1 : 0;
+    const bSame = b.data.category === category ? 1 : 0;
+    return bSame - aSame || b.data.pubDate.valueOf() - a.data.pubDate.valueOf();
+  })
+  .slice(0, 3);
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  activeNav={category}
+  type="article"
+  pubDate={pubDate}
+  updatedDate={updatedDate}
+  author={author}
+>
+  <ReadingProgress />
+
+  <article class="container" style="padding-top: 28px;">
+    <Breadcrumbs
+      items={[
+        { label: categoryName, href: categoryNav?.href ?? '/articles/' },
+        { label: title },
+      ]}
+    />
+
+    <header style="max-width: 860px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 2px solid var(--border-ink);">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+        <a href={categoryNav?.href ?? '/articles/'} class="tag tag--teal">{categoryName}</a>
+        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);">
+          发布：{pubDate.toISOString().slice(0, 10)}
+        </span>
+        {updatedDate && (
+          <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);">
+            更新：{updatedDate.toISOString().slice(0, 10)}
+          </span>
+        )}
+        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);">
+          阅读约 {readingTime}
+        </span>
+      </div>
+
+      <h1 style="font-family: var(--font-serif); font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.25; margin: 0 0 12px;">
+        {title}
+      </h1>
+      <p style="font-size: 1.05rem; color: var(--ink-secondary); margin: 0 0 14px;">
+        {description}
+      </p>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        {tags.map((tag) => (
+          <a href={`/tags/${encodeURIComponent(tag)}/`} class="tag">#{tag}</a>
+        ))}
+      </div>
+    </header>
+
+    <div class="article-layout">
+      <div class="prose card" style="padding: clamp(20px, 3vw, 34px);">
+        <Content />
+      </div>
+      <TOC headings={headings} />
+    </div>
+
+    <!-- 上一篇 / 返回专题目录 / 下一篇 -->
+    <nav
+      aria-label="文章上下篇导航"
+      style="margin-top: 36px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px;"
+    >
+      {
+        prevArticle ? (
+          <a href={`/articles/${prevArticle.id}/`} class="card" style="padding: 16px;">
+            <div style="font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 4px;">← 上一篇</div>
+            <div style="font-weight: 700; font-size: 0.94rem; color: var(--ink-primary);">{prevArticle.data.title}</div>
+          </a>
+        ) : (
+          <div class="card" style="padding: 16px; opacity: 0.6;">
+            <div style="font-size: 0.76rem; color: var(--ink-muted);">← 已是最新一篇</div>
+          </div>
+        )
+      }
+
+      <a
+        href={categoryNav?.href ?? '/articles/'}
+        class="card"
+        style="padding: 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; background: var(--bg-paper);"
+      >
+        <div style="font-size: 0.76rem; color: var(--accent-teal); font-weight: 700;">专题导航</div>
+        <div style="font-weight: 700; font-size: 0.95rem; margin-top: 4px;">返回「{categoryName}」目录</div>
+      </a>
+
+      {
+        nextArticle ? (
+          <a href={`/articles/${nextArticle.id}/`} class="card" style="padding: 16px; text-align: right;">
+            <div style="font-size: 0.76rem; color: var(--ink-muted); margin-bottom: 4px;">下一篇 →</div>
+            <div style="font-weight: 700; font-size: 0.94rem; color: var(--ink-primary);">{nextArticle.data.title}</div>
+          </a>
+        ) : (
+          <div class="card" style="padding: 16px; opacity: 0.6; text-align: right;">
+            <div style="font-size: 0.76rem; color: var(--ink-muted);">已是最后一篇 →</div>
+          </div>
+        )
+      }
+    </nav>
+
+    {
+      relatedArticles.length > 0 && (
+        <section style="margin-top: 52px;">
+          <div class="section-heading">
+            <h2 class="section-heading__title">相关技术研究与延伸阅读</h2>
+            <a href="/articles/" class="btn btn--outline" style="font-size: 0.84rem;">全部文章归档 →</a>
+          </div>
+          <div class="grid-3">
+            {relatedArticles.map((rel) => <ArticleCard article={rel} />)}
+          </div>
+        </section>
+      )
+    }
+  </article>
+</BaseLayout>

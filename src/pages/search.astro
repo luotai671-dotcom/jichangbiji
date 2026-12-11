@@ -1,0 +1,88 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="站内检索中心"
+  description="实时检索机场笔记全站机场推荐、品牌测评、线路技术研究、客户端与故障排查文章。"
+  noindex={true}
+>
+  <div class="container container--narrow" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '站内搜索' }]} />
+
+    <div class="section-heading">
+      <div>
+        <h1 class="section-heading__title">全站资料检索</h1>
+        <p class="section-heading__sub">支持按品牌名称、传输协议、故障现象或栏目关键词即时过滤</p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 24px;">
+      <input
+        type="search"
+        id="page-search-input"
+        placeholder="输入关键词，例如：IEPL、极光专线、ChatGPT、DNS、按量..."
+        style="width: 100%; padding: 12px 14px; font-size: 1rem; border: 1px solid var(--border-strong); border-radius: var(--radius-md); font-family: inherit;"
+      />
+    </div>
+
+    <div id="page-search-results" style="display: flex; flex-direction: column; gap: 12px;">
+      <p style="color: var(--ink-muted);">正在加载索引...</p>
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  interface SearchEntry {
+    title: string;
+    description: string;
+    url: string;
+    category: string;
+    tags: string[];
+  }
+
+  const input = document.getElementById('page-search-input') as HTMLInputElement | null;
+  const container = document.getElementById('page-search-results');
+
+  async function init() {
+    if (!container) return;
+    const res = await fetch('/search-index.json');
+    const items: SearchEntry[] = await res.json();
+
+    const params = new URLSearchParams(window.location.search);
+    const initialQ = params.get('q') ?? '';
+    if (input && initialQ) input.value = initialQ;
+
+    function renderList(q: string) {
+      if (!container) return;
+      const needle = q.trim().toLowerCase();
+      const list = needle
+        ? items.filter((i) =>
+            `${i.title} ${i.description} ${i.category} ${i.tags.join(' ')}`.toLowerCase().includes(needle)
+          )
+        : items.slice(0, 15);
+
+      if (list.length === 0) {
+        container.innerHTML = `<div class="card">未找到与「${q}」匹配的内容。</div>`;
+        return;
+      }
+
+      container.innerHTML = list
+        .map(
+          (i) => `
+          <a href="${i.url}" class="card" style="display: block; padding: 16px;">
+            <div style="font-size: 0.76rem; font-weight: 700; color: var(--accent-teal); margin-bottom: 4px;">${i.category}</div>
+            <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 4px;">${i.title}</div>
+            <div style="font-size: 0.88rem; color: var(--ink-secondary);">${i.description}</div>
+          </a>`
+        )
+        .join('');
+    }
+
+    renderList(initialQ);
+    input?.addEventListener('input', () => renderList(input.value));
+  }
+
+  init();
+</script>

@@ -1,0 +1,84 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import { PRIMARY_NAV } from '@data/navigation';
+import { SERVICES } from '@data/services';
+
+const nav = PRIMARY_NAV.find((n) => n.id === 'pricing')!;
+const sortedByPrice = [...SERVICES].sort((a, b) => a.priceNumeric - b.priceNumeric || a.rank - b.rank);
+---
+
+<BaseLayout
+  title="机场价格对比：23 家品牌起步月费与优惠码矩阵"
+  description="横向对比 23 家 VLESS 专线机场的起步月付价格（8元至30元/月）、线路类型与可用优惠码。"
+  keywords={['机场价格对比', '机场多少钱一个月', '8元机场', '机场优惠码']}
+  activeNav="pricing"
+>
+  <ChannelHeader nav={nav} headline="23 家机场起步价格与优惠码对比" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 40px;">
+    <section id="monthly">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">一、按起步月费从低到高排序（8–30 元/月）</h2>
+          <p class="section-heading__sub">仅展示核实后的起步月付价格与优惠码；实际流量配额请在各官网结算前核对</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>榜单顺位</th>
+              <th>起步价格</th>
+              <th>价格档位</th>
+              <th>线路类型</th>
+              <th>优惠码</th>
+              <th>详情 / 官网</th>
+            </tr>
+          </thead>
+          <tbody>
+            {
+              sortedByPrice.map((s) => (
+                <tr>
+                  <td><strong><a href={`/brands/${s.slug}/`}>{s.name}</a></strong></td>
+                  <td style="font-family: var(--font-mono);">#{s.rank}</td>
+                  <td><strong>{s.startingPrice}</strong></td>
+                  <td><span class="tag">{s.priceTier}</span></td>
+                  <td>{s.routeType}</td>
+                  <td>{s.couponCode ? <code>{s.couponCode}</code> : '无'}</td>
+                  <td style="white-space: nowrap;">
+                    <a href={`/brands/${s.slug}/`} style="color: var(--accent-teal); font-weight: 600;">档案</a>
+                    {' · '}
+                    <a
+                      href={s.goUrl}
+                      target="_blank"
+                      rel="nofollow sponsored noopener noreferrer"
+                      style="font-weight: 600;"
+                    >
+                      官网 ↗
+                    </a>
+                  </td>
+                </tr>
+              ))
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">二、选型与付费风控建议</h2>
+        </div>
+      </div>
+      <div class="card">
+        <ul style="margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 10px; color: var(--ink-secondary);">
+          <li><strong>先月付后长周期：</strong>不同品牌在 8 元、15 元、20 元与 25–30 元档位中包含的月流量与设备并发规则差异较大，首次一律建议月付测试。</li>
+          <li><strong>核验优惠码适用条件：</strong>部分优惠码仅限新用户首单或特定周期使用，输入优惠码后请观察实付金额变化。</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

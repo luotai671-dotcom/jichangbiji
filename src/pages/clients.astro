@@ -1,0 +1,97 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { PRIMARY_NAV } from '@data/navigation';
+
+const nav = PRIMARY_NAV.find((n) => n.id === 'clients')!;
+const allClients = await getCollection('clients');
+const allAiTools = (await getCollection('aiTools')).sort((a, b) => a.data.order - b.data.order);
+const clientArticles = (await getCollection('articles')).filter((a) => a.data.category === 'clients');
+
+const platforms = ['Windows', 'macOS', 'iOS', 'Android'] as const;
+---
+
+<BaseLayout
+  title="AI 工具与全平台客户端教程中心"
+  description="覆盖 Windows、macOS、iOS、Android 13 款主流 VLESS 客户端独立教程，以及 ChatGPT、Claude、Gemini、Cursor 等 10 大 AI 工具网络环境专题。"
+  keywords={['机场客户端教程', 'Clash Verge Rev', 'Shadowrocket', 'v2rayNG', 'AI工具专题']}
+  activeNav="clients"
+>
+  <ChannelHeader nav={nav} headline="全平台客户端教程与 AI 工具网络专题" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 44px;">
+    <section id="matrix">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">一、全平台 13 款客户端独立深度教程</h2>
+          <p class="section-heading__sub">每款客户端均配备下载校验、安装、订阅导入、规则分流、排错与隐私安全 10 项完整教程</p>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        {
+          platforms.map((platform) => {
+            const list = allClients.filter((c) => c.data.platform === platform);
+            return (
+              <div class="card" style="background: var(--bg-paper);">
+                <h3 style="font-family: var(--font-serif); font-size: 1.2rem; margin: 0 0 14px;">
+                  {platform} 平台客户端（{list.length} 款）
+                </h3>
+                <div class="grid-3">
+                  {list.map((c) => (
+                    <a href={`/clients/${c.id}/`} class="card" style="padding: 16px;">
+                      <div style="display: flex; justify-content: space-between; margin-bottom: 6px;">
+                        <span class="tag tag--teal">{c.data.core}</span>
+                        <span style="font-size: 0.76rem; color: var(--ink-muted);">{c.data.readingTime}</span>
+                      </div>
+                      <div style="font-weight: 700; font-size: 1.05rem; margin-bottom: 6px;">{c.data.name}</div>
+                      <p style="margin: 0; font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.55;">
+                        {c.data.description}
+                      </p>
+                    </a>
+                  ))}
+                </div>
+              </div>
+            );
+          })
+        }
+      </div>
+    </section>
+
+    <section id="ai-tools">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">二、AI 工具与网络环境独立专题（10 大工具）</h2>
+          <p class="section-heading__sub">覆盖官方使用方式、平台支持、常见网络报错排查与账号安全边界</p>
+        </div>
+        <a href="/ai-tools/" class="btn btn--primary" style="font-size: 0.84rem;">进入 AI 工具专区 →</a>
+      </div>
+      <div class="grid-4">
+        {
+          allAiTools.map((t) => (
+            <a href={`/ai-tools/${t.id}/`} class="card" style="padding: 14px 16px;">
+              <div style="font-size: 0.74rem; color: var(--accent-teal); font-weight: 700; margin-bottom: 4px;">
+                {t.data.vendor}
+              </div>
+              <div style="font-weight: 700; font-size: 1rem; margin-bottom: 4px;">{t.data.toolName}</div>
+              <div style="font-size: 0.8rem; color: var(--ink-muted);">{t.data.platforms}</div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="configs">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">三、客户端与分流专题文章</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        {clientArticles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { EXTRA_TOPICS_NAV } from '@data/navigation';
+
+const nav = EXTRA_TOPICS_NAV.find((n) => n.id === 'multipliers')!;
+const mulArticles = (await getCollection('articles')).filter(
+  (a) => a.data.category === 'pricing' || a.id.includes('multiplier') || a.id.includes('clash-rule')
+);
+---
+
+<BaseLayout
+  title="机场流量倍率与套餐分析：0.5x/1x/2x 计算与实际成本核算"
+  description="机场笔记套餐分析专栏：详解 0.5x/1x/2x 流量倍率计费原理、套餐实际可用流量公式、月付 vs 年付策略及分流省流实操。"
+  keywords={['机场流量倍率', '机场流量倍率怎么算', '机场套餐实际成本', '机场月付套餐']}
+  activeNav="pricing"
+>
+  <ChannelHeader nav={nav} headline="机场流量倍率与套餐实际成本分析" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 36px;">
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">流量倍率核心公式与防坑要点</h2>
+        </div>
+      </div>
+      <div class="grid-2">
+        <a href="/articles/topics/airport-traffic-multiplier-analysis/" class="card">
+          <h3 style="margin-top: 0;">实际可用流量 = 标称流量 ÷ 常用节点倍率</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-secondary); margin: 0;">
+            使用 2x 节点消耗 1GB 会扣除 2GB 账户配额；点击查看完整倍率核算模型与单位 GB 成本对比。
+          </p>
+        </a>
+        <a href="/articles/guides/clash-rule-routing-practical-guide/" class="card">
+          <h3 style="margin-top: 0;">分流省流：避免国内更新与云盘消耗配额</h3>
+          <p style="font-size: 0.9rem; color: var(--ink-secondary); margin: 0;">
+            通过正确的 GEOSITE/RULE-SET 直连规则，可减少 40% 以上无效高倍率流量消耗。
+          </p>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2 class="section-heading__title">流量倍率与套餐研究文章（{mulArticles.length} 篇）</h2>
+      </div>
+      <div class="grid-3">
+        {mulArticles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

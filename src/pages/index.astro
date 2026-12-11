@@ -1,0 +1,403 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import PortalSectionCard from '@components/PortalSectionCard.astro';
+import { SERVICES, FEATURED_SERVICE } from '@data/services';
+import { HOMEPAGE_PORTAL_SECTIONS } from '@data/homepage-sections';
+import { TOPIC_HIERARCHY } from '@data/topic-hierarchy';
+
+const allArticles = (await getCollection('articles')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const latestArticles = allArticles.slice(0, 6);
+
+const hotFaqs = [
+  {
+    q: '23 家收录品牌的排名与数据如何区分「商家提供」与「本站核验」？',
+    a: '机场笔记严禁虚构延迟、在线率、节点数量与跑分结论。每家品牌的起步价格、线路标注、协议（VLESS）与优惠码均如实标注为商家公开基础信息，并附上独立购买前核验清单供用户结合本地宽带实测。',
+  },
+  {
+    q: '使用 VLESS 协议的机场需要搭配哪些客户端？',
+    a: '桌面端推荐 Clash Verge Rev、FlClash 或 v2rayN（内置 Mihomo/Xray 核心）；iOS 端推荐 Shadowrocket、Stash 或 Surge；Android 端推荐 Clash Meta for Android 或 v2rayNG。',
+  },
+  {
+    q: '优惠码在注册后如何使用？为什么部分品牌没有优惠码？',
+    a: '有优惠码的品牌（如闪电鼠 sd88、大佬云 dly88 等）需在官网结算页输入对应代码并点击验证；未配置优惠码的品牌（如光速云、光年梯、二猫云等）直接按官网标价或周期折扣购买即可。',
+  },
+  {
+    q: 'IEPL、IPLC 专线与普通中转应该如何按预算选择？',
+    a: '入门预算（8–10 元/月）可先通过月付验证日常网页与文档检索表现；15–25 元/月区间适合高频办公、AI 工具与流媒体；无论选择哪一档，首次均建议月付测试本地晚高峰体验。',
+  },
+];
+---
+
+<BaseLayout activeNav="home">
+  <!-- Editorial Portal Hero + 主推品牌展示 (闪电鼠 Rank 1) -->
+  <section style="background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline); padding-block: clamp(28px, 4vw, 44px);">
+    <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span>独立机场推荐与评测资料平台</span>
+            <span>·</span>
+            <span>JICHANGBJ.TOP · 23 家品牌数据库</span>
+          </div>
+          <h1 style="font-family: var(--font-serif); font-size: clamp(1.7rem, 3.3vw, 2.45rem); line-height: 1.22; margin: 10px 0 14px; letter-spacing: -0.02em;">
+            机场笔记：23 家 VLESS 专线机场档案库与<br />透明化选购评测门户
+          </h1>
+          <p style="font-size: 1rem; color: var(--ink-secondary); max-width: 680px; margin: 0 0 20px;">
+            收录 <strong>23 家</strong> 独立机场品牌档案、专属优惠码、线路架构说明与独立深度测评文章。坚持<strong>不虚构未实测数据</strong>，明确区分商家提供参数与本站核验结论。
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="#ranking-directory" class="btn btn--primary">浏览 23 家完整排行榜 ↓</a>
+            <a href="/recommendations/" class="btn btn--outline">场景化机场推荐</a>
+            <a href="/pricing/" class="btn btn--outline">价格梯度对比</a>
+          </div>
+        </div>
+
+        <!-- 主推品牌卡片：闪电鼠 -->
+        <aside class="card" style="background: var(--bg-paper); border: 2px solid var(--accent-teal);">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px;">
+            <span class="tag tag--signal">RANK #1 · {FEATURED_SERVICE.featuredLabel}</span>
+            <span class="tag tag--teal">{FEATURED_SERVICE.protocol}</span>
+          </div>
+          <h2 style="font-family: var(--font-serif); font-size: 1.45rem; margin: 0 0 6px;">
+            {FEATURED_SERVICE.name}
+          </h2>
+          <div style="font-size: 0.9rem; color: var(--ink-secondary); margin-bottom: 12px;">
+            起步价格：<strong>{FEATURED_SERVICE.startingPrice}</strong> · 线路：<strong>{FEATURED_SERVICE.routeType}</strong>
+          </div>
+          <div style="font-size: 0.86rem; margin-bottom: 14px; padding: 8px 12px; background: var(--bg-surface); border-radius: var(--radius-md); border: 1px solid var(--border-hairline);">
+            专属优惠码：<code style="font-weight: 700; color: var(--accent-signal);">{FEATURED_SERVICE.couponCode}</code>
+            <span style="color: var(--ink-muted); margin-left: 8px;">（商业合作推广）</span>
+          </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a
+              href={FEATURED_SERVICE.goUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="btn btn--primary"
+              style="flex: 1;"
+            >
+              官方注册入口 →
+            </a>
+            <a href={`/brands/${FEATURED_SERVICE.slug}/`} class="btn btn--outline">
+              品牌档案
+            </a>
+            <a href={`/articles/${FEATURED_SERVICE.reviewSlug}/`} class="btn btn--outline">
+              深度测评
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 23 家完整排行榜 + 品牌/价格/线路多维筛选 -->
+  <section id="ranking-directory" class="container" style="padding-top: 40px;">
+    <div class="section-heading">
+      <div>
+        <h2 class="section-heading__title">23 家机场完整排行榜与多维筛选中心</h2>
+        <p class="section-heading__sub">
+          第 1 名闪电鼠（主推）、第 2 名大佬云、第 3–6 名固定顺位、第 7 名极连云、第 8–23 名固定排序。所有官方入口均标注 <code>rel="sponsored nofollow"</code>
+        </p>
+      </div>
+      <span class="tag tag--teal" id="filter-count-badge">共显示 {SERVICES.length} / {SERVICES.length} 家</span>
+    </div>
+
+    <!-- 筛选工具栏 -->
+    <div class="card filter-bar" style="margin-bottom: 20px; padding: 16px;">
+      <div class="filter-grid">
+        <div>
+          <label for="brand-search" class="filter-label">品牌 / 优惠码检索</label>
+          <input
+            type="search"
+            id="brand-search"
+            placeholder="输入品牌名（如：闪电鼠、光速云）或优惠码..."
+            class="filter-input"
+          />
+        </div>
+        <div>
+          <label for="price-filter" class="filter-label">价格区间筛选</label>
+          <select id="price-filter" class="filter-input">
+            <option value="all">全部价格区间（8–30元）</option>
+            <option value="low">入门高性价比（≤10元/月）</option>
+            <option value="mid">均衡中端（11–20元/月）</option>
+            <option value="high">进阶专线（21–30元/月）</option>
+          </select>
+        </div>
+        <div>
+          <label for="route-filter" class="filter-label">线路类型筛选</label>
+          <select id="route-filter" class="filter-input">
+            <option value="all">全部线路类型</option>
+            <option value="IEPL">IEPL</option>
+            <option value="IPLC">IPLC 专线</option>
+            <option value="IEPL+内网专线">IEPL + 内网专线组合</option>
+            <option value="待核实">待核实 / 未标明</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <!-- 23 家完整数据表格 -->
+    <div class="table-wrap">
+      <table class="data-table" id="services-table">
+        <thead>
+          <tr>
+            <th>排名</th>
+            <th>品牌名称</th>
+            <th>起步价格</th>
+            <th>线路类型（商家标注）</th>
+            <th>协议</th>
+            <th>优惠码</th>
+            <th>测评与档案</th>
+            <th>官方合作入口</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            SERVICES.map((s) => (
+              <tr
+                data-name={s.name.toLowerCase()}
+                data-coupon={(s.couponCode ?? '').toLowerCase()}
+                data-price={s.priceNumeric}
+                data-route={s.routeCategory}
+              >
+                <td>
+                  <strong style="font-family: var(--font-mono);">#{s.rank}</strong>
+                  {s.isFeatured && (
+                    <div><span class="tag tag--signal" style="font-size: 0.68rem; margin-top: 4px;">主推</span></div>
+                  )}
+                </td>
+                <td>
+                  <a href={`/brands/${s.slug}/`} style="font-weight: 700; color: var(--ink-primary);">
+                    {s.name}
+                  </a>
+                </td>
+                <td><strong>{s.startingPrice}</strong></td>
+                <td><span class="tag">{s.routeType}</span></td>
+                <td><span class="tag tag--teal">{s.protocol}</span></td>
+                <td>
+                  {s.couponCode ? (
+                    <code style="font-weight: 700; color: var(--accent-signal);">{s.couponCode}</code>
+                  ) : (
+                    <span style="color: var(--ink-muted); font-size: 0.82rem;">无</span>
+                  )}
+                </td>
+                <td style="white-space: nowrap;">
+                  <a href={`/brands/${s.slug}/`} style="color: var(--accent-teal); font-weight: 600;">档案</a>
+                  {' · '}
+                  <a href={`/articles/${s.reviewSlug}/`} style="color: var(--ink-primary); font-weight: 600;">测评</a>
+                </td>
+                <td style="white-space: nowrap;">
+                  <a
+                    href={s.goUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    class="btn btn--outline"
+                    style="padding: 5px 12px; font-size: 0.8rem;"
+                  >
+                    官网直达 ↗
+                  </a>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- 价格梯度对比 & 机场选购指南 -->
+  <section class="container" style="padding-top: 44px;">
+    <div class="grid-2">
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom: 6px;">PRICING TIERS · 价格对比</div>
+        <h2 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0 0 12px;">23 家机场三大价格梯度分布</h2>
+        <ul style="margin: 0 0 16px; padding-left: 1.25em; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--ink-secondary);">
+          <li><strong>8–10 元/月（入门档，5 家）：</strong>闪电鼠、大佬云、榴莲云、环球梯（均 8 元起）、光年梯（10 元），适合低门槛试用与轻量检索。</li>
+          <li><strong>15–20 元/月（均衡档，11 家）：</strong>神行加速、云界线、极连云、光速云、速界、鲲鹏加速、灵动云、暮光加速、瞬云、云图、星岛梦，主流日常办公主力区间。</li>
+          <li><strong>22–30 元/月（进阶档，7 家）：</strong>边缘节点、隐形人、闪跃、飞V、二猫云、梯子云、浪网，选购前应重点核对各自月流量配额与倍率。</li>
+        </ul>
+        <a href="/pricing/" class="btn btn--outline" style="font-size: 0.85rem;">查看完整价格对比矩阵 →</a>
+      </div>
+
+      <div class="card">
+        <div class="eyebrow" style="margin-bottom: 6px;">BUYING GUIDE · 选购指南</div>
+        <h2 style="font-family: var(--font-serif); font-size: 1.3rem; margin: 0 0 12px;">2026 机场选购 4 条独立防坑准则</h2>
+        <ul style="margin: 0 0 16px; padding-left: 1.25em; display: flex; flex-direction: column; gap: 8px; font-size: 0.9rem; color: var(--ink-secondary);">
+          <li><strong>坚持月付验证优先：</strong>首次接入任何品牌先购买 1 个月，实测自身当地电信/联通/移动宽带晚高峰（20:00–23:30）稳定性。</li>
+          <li><strong>核对客户端 VLESS 兼容：</strong>23 家品牌均采用 VLESS 协议，请选用 Clash Verge Rev、FlClash 或 Shadowrocket 等现代内核。</li>
+          <li><strong>区分商家标注与实测结果：</strong>不要轻信未标注测试环境的多线程千兆跑分图，重点观察单线程可用性与断流率。</li>
+          <li><strong>配置备用方案与保存入口：</strong>建议准备 1 家备用机场，并妥善保存官网发布页防失联。</li>
+        </ul>
+        <a href="/guides/" class="btn btn--outline" style="font-size: 0.85rem;">进入完整使用教程 →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 最新测评文章 -->
+  <section class="container" style="padding-top: 44px;">
+    <div class="section-heading">
+      <div>
+        <h2 class="section-heading__title">最新品牌独立测评与技术文章</h2>
+        <p class="section-heading__sub">每家收录品牌均配备独立测评长文与 3 组专属 FAQ（共 {allArticles.length} 篇文章）</p>
+      </div>
+      <a href="/articles/" class="btn btn--outline" style="font-size: 0.84rem;">浏览全部 {allArticles.length} 篇文章 →</a>
+    </div>
+
+    <div class="grid-3">
+      {latestArticles.map((article) => <ArticleCard article={article} />)}
+    </div>
+  </section>
+
+  <!-- 热门 FAQ -->
+  <section class="container" style="padding-top: 44px;">
+    <div class="section-heading">
+      <div>
+        <h2 class="section-heading__title">热门常见问题（FAQ）</h2>
+        <p class="section-heading__sub">围绕 VLESS 订阅、优惠码使用与路线选择的高频解答</p>
+      </div>
+      <a href="/faq/" class="btn btn--outline" style="font-size: 0.84rem;">更多排查手册 →</a>
+    </div>
+    <div class="grid-2">
+      {
+        hotFaqs.map((faq) => (
+          <div class="card">
+            <h3 style="font-family: var(--font-serif); font-size: 1.05rem; margin: 0 0 8px;">Q：{faq.q}</h3>
+            <p style="margin: 0; font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.65;">{faq.a}</p>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 机场笔记核心研究专栏 -->
+  <section class="container" style="padding-top: 44px;">
+    <div class="section-heading">
+      <div>
+        <h2 class="section-heading__title">机场笔记核心研究专栏</h2>
+        <p class="section-heading__sub">围绕机场推荐、深度测评、线路技术与客户端实战建立的系统化知识库，按真实使用需求直达对应专栏</p>
+      </div>
+      <a href="/topics/" class="btn btn--outline" style="font-size: 0.84rem;">查看完整内容索引 →</a>
+    </div>
+    <div class="grid-3">
+      {
+        TOPIC_HIERARCHY.map((nav) => (
+          <a href={nav.href} class="card" style="padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+            <div>
+              <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 8px;">
+                <span class="tag tag--teal">{nav.primaryKeyword}</span>
+                <span style="font-size: 0.78rem; color: var(--accent-teal); font-weight: 600;">进入专栏 →</span>
+              </div>
+              <div style="font-family: var(--font-serif); font-size: 1.12rem; font-weight: 700; margin-bottom: 6px; color: var(--ink-primary);">
+                {nav.title}
+              </div>
+              <p style="margin: 0; font-size: 0.84rem; color: var(--ink-muted); line-height: 1.6;">
+                {nav.description}
+              </p>
+            </div>
+            <div style="font-size: 0.78rem; color: var(--ink-secondary); padding-top: 8px; border-top: 1px solid var(--border-hairline);">
+              收录：{nav.level2.slice(0, 2).map((l) => l.title).join(' · ')}
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </section>
+
+  <!-- 20 大差异化专题板块架构总览 -->
+  <section id="portal-sections" class="container" style="padding-top: 48px;">
+    <div class="section-heading">
+      <div>
+        <h2 class="section-heading__title">机场笔记 20 大研究板块专题索引</h2>
+        <p class="section-heading__sub">覆盖机场推荐、稳定性、价格、线路协议、AI 工具分流与隐私防护的全景知识库</p>
+      </div>
+      <span class="tag tag--teal">20 板块 × 3 小节 = 60 专题单元</span>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 20px;">
+      {HOMEPAGE_PORTAL_SECTIONS.map((section) => <PortalSectionCard section={section} />)}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.45fr 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .filter-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr 1fr;
+    gap: 14px;
+  }
+  .filter-label {
+    display: block;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--ink-muted);
+    margin-bottom: 6px;
+  }
+  .filter-input {
+    width: 100%;
+    padding: 9px 12px;
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-md);
+    font-family: inherit;
+    font-size: 0.9rem;
+    background: var(--bg-paper);
+    color: var(--ink-primary);
+  }
+  @media (max-width: 960px) {
+    .hero-grid,
+    .filter-grid {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>
+
+<script>
+  const searchInput = document.getElementById('brand-search') as HTMLInputElement | null;
+  const priceSelect = document.getElementById('price-filter') as HTMLSelectElement | null;
+  const routeSelect = document.getElementById('route-filter') as HTMLSelectElement | null;
+  const countBadge = document.getElementById('filter-count-badge');
+  const rows = Array.from(document.querySelectorAll('#services-table tbody tr')) as HTMLTableRowElement[];
+
+  function applyFilters() {
+    const q = (searchInput?.value ?? '').trim().toLowerCase();
+    const priceTier = priceSelect?.value ?? 'all';
+    const route = routeSelect?.value ?? 'all';
+    let visible = 0;
+
+    for (const row of rows) {
+      const name = row.dataset.name ?? '';
+      const coupon = row.dataset.coupon ?? '';
+      const price = Number(row.dataset.price ?? '0');
+      const rowRoute = row.dataset.route ?? '';
+
+      const matchQ = !q || name.includes(q) || coupon.includes(q);
+      const matchPrice =
+        priceTier === 'all' ||
+        (priceTier === 'low' && price <= 10) ||
+        (priceTier === 'mid' && price >= 11 && price <= 20) ||
+        (priceTier === 'high' && price >= 21);
+      const matchRoute = route === 'all' || rowRoute === route;
+
+      const show = matchQ && matchPrice && matchRoute;
+      row.style.display = show ? '' : 'none';
+      if (show) visible++;
+    }
+
+    if (countBadge) {
+      countBadge.textContent = `共显示 ${visible} / ${rows.length} 家`;
+    }
+  }
+
+  searchInput?.addEventListener('input', applyFilters);
+  priceSelect?.addEventListener('change', applyFilters);
+  routeSelect?.addEventListener('change', applyFilters);
+</script>

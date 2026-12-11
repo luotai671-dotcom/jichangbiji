@@ -1,0 +1,34 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+---
+
+<BaseLayout
+  title="商业合作与利益披露"
+  description="机场笔记关于推广链接、邀请码、赞助关系标注（rel=sponsored nofollow）以及独立客观编辑原则的公开披露声明。"
+  keywords={['商业合作与利益披露', '推广链接声明', '机场笔记披露']}
+>
+  <div class="container container--narrow" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '商业合作与利益披露' }]} />
+
+    <article class="card prose" style="padding: clamp(22px, 3vw, 36px);">
+      <div class="eyebrow">DISCLOSURE · 透明化声明</div>
+      <h1 style="font-family: var(--font-serif); margin-top: 8px;">商业合作与利益披露声明</h1>
+      <p>
+        为保持 <strong>机场笔记（Jichang Notes）</strong> 的长期独立运营与服务器维护，本站部分服务商官方入口链接带有推广邀请码（Affiliate / Referral Code）。我们在此向所有读者公开以下披露准则：
+      </p>
+
+      <h2>一、推广链接与标签规范</h2>
+      <ul>
+        <li>全站所有指向第三方机场注册页面的商业合作链接，均严格附加 HTML 属性 <code>rel="sponsored nofollow noopener noreferrer"</code>，明确向用户及搜索引擎标示其商业属性。</li>
+        <li>通过本站合作入口注册并消费，部分服务商可能会向本站返还一定比例的推广佣金，但<strong>不会增加您的任何购买成本</strong>；部分合作专属优惠码（如 <code>sd88</code>、<code>dly88</code> 等）可为您带来对应折扣。</li>
+      </ul>
+
+      <h2>二、内容独立性与免责声明</h2>
+      <ul>
+        <li>商业合作关系<strong>不会换取虚假跑分数据</strong>。本站严禁为任何合作品牌虚构延迟、带宽、在线率或节点数量。</li>
+        <li>本站不保证任何第三方机场能够稳定访问所有 AI 工具或特定地区的流媒体服务；用户应遵守所在地法律法规，并优先通过月付套餐自行验证本地网络兼容性。</li>
+      </ul>
+    </article>
+  </div>
+</BaseLayout>

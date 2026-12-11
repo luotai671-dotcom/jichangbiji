@@ -1,0 +1,142 @@
+---
+import type { PortalSection } from '@data/homepage-sections';
+
+interface Props {
+  section: PortalSection;
+}
+
+const { section } = Astro.props;
+
+const variantAccent = {
+  editorial: 'var(--accent-teal)',
+  matrix: 'var(--accent-signal)',
+  brief: 'var(--ink-primary)',
+  checklist: 'var(--accent-amber)',
+}[section.layoutVariant];
+---
+
+<section
+  id={`portal-sec-${section.index}`}
+  class="card portal-section"
+  style={`border-top: 3px solid ${variantAccent}; display: flex; flex-direction: column; gap: 16px;`}
+>
+  <!-- 板块独立标题与介绍 -->
+  <div style="display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap;">
+    <div style="flex: 1; min-width: 260px;">
+      <div class="eyebrow" style={`color: ${variantAccent};`}>
+        <span>{section.code}</span>
+        <span>·</span>
+        <span>{section.categoryLabel}</span>
+      </div>
+      <h3 style="margin: 4px 0 6px; font-family: var(--font-serif); font-size: 1.28rem; line-height: 1.35;">
+        <a href={section.articleUrl}>{section.title}</a>
+      </h3>
+      <p style="margin: 0; font-size: 0.9rem; color: var(--ink-secondary); line-height: 1.6;">
+        {section.subtitle}
+      </p>
+    </div>
+    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+      <a href={section.articleUrl} class="btn btn--primary" style="padding: 6px 14px; font-size: 0.82rem; white-space: nowrap;">
+        阅读完整长文 (~6000字) →
+      </a>
+      <a href={section.categoryHref} class="btn btn--outline" style="padding: 6px 12px; font-size: 0.82rem; white-space: nowrap;">
+        {section.categoryLabel}栏目
+      </a>
+    </div>
+  </div>
+
+  <!-- 3 个真实内容小节 -->
+  <div class="portal-subsections">
+    {
+      section.subsections.map((sub, idx) => (
+        <article class="portal-subcard">
+          <div style="font-family: var(--font-mono); font-size: 0.72rem; font-weight: 700; color: var(--accent-teal); margin-bottom: 6px;">
+            核心要点 0{idx + 1}
+          </div>
+          <h4 style="font-weight: 700; font-size: 0.96rem; line-height: 1.45; margin: 0 0 8px; color: var(--ink-primary);">
+            <a href={sub.href}>{sub.title}</a>
+          </h4>
+          <p style="margin: 0 0 10px; font-size: 0.85rem; color: var(--ink-secondary); line-height: 1.65;">
+            {sub.body}
+          </p>
+          <a href={sub.href} style="font-size: 0.8rem; font-weight: 600; color: var(--accent-teal);">
+            展开该小节完整正文 →
+          </a>
+        </article>
+      ))
+    }
+  </div>
+
+  <!-- 对应 FAQ、相关品牌推荐与站内内链 -->
+  <div class="portal-meta-footer">
+    <div class="portal-faq-box">
+      <div style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 4px;">
+        高频问答 · FAQ
+      </div>
+      <div style="font-weight: 700; font-size: 0.88rem; margin-bottom: 4px;">Q：{section.faq.q}</div>
+      <div style="font-size: 0.84rem; color: var(--ink-secondary); line-height: 1.55;">{section.faq.a}</div>
+    </div>
+
+    <div class="portal-links-box">
+      <div style="font-size: 0.78rem; font-weight: 700; color: var(--ink-muted); margin-bottom: 6px;">
+        相关品牌推荐 & 内部链接
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
+        {
+          section.relatedBrands.map((b) => (
+            <a href={`/brands/${b.slug}/`} class="tag tag--teal" style="font-size: 0.76rem;">
+              {b.name}（{b.price}）
+            </a>
+          ))
+        }
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem;">
+        {
+          section.internalLinks.map((lnk) => (
+            <a href={lnk.href} style="color: var(--accent-teal); text-decoration: underline;">
+              {lnk.label}
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .portal-subsections {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .portal-subcard {
+    padding: 14px;
+    background: var(--bg-paper);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+  }
+  .portal-subcard h4 a:hover {
+    color: var(--accent-teal);
+    text-decoration: underline;
+  }
+  .portal-meta-footer {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-hairline);
+  }
+  .portal-faq-box,
+  .portal-links-box {
+    background: var(--bg-paper);
+    border: 1px solid var(--border-hairline);
+    border-radius: var(--radius-md);
+    padding: 12px 14px;
+  }
+  @media (max-width: 960px) {
+    .portal-subsections,
+    .portal-meta-footer {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

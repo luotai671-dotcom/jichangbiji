@@ -1,0 +1,63 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import TOC from '@components/TOC.astro';
+import ReadingProgress from '@components/ReadingProgress.astro';
+
+export async function getStaticPaths() {
+  const items = await getCollection('clients');
+  return items.map((item) => ({
+    params: { slug: item.id },
+    props: { item },
+  }));
+}
+
+const { item } = Astro.props;
+const { Content, headings } = await render(item);
+const { title, name, platform, core, license, description, keywords, pubDate, readingTime } = item.data;
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  keywords={keywords}
+  activeNav="clients"
+  type="article"
+  pubDate={pubDate}
+>
+  <ReadingProgress />
+
+  <article class="container" style="padding-top: 28px;">
+    <Breadcrumbs
+      items={[
+        { label: 'AI工具与客户端', href: '/clients/' },
+        { label: `${platform} · ${name}` },
+      ]}
+    />
+
+    <header style="max-width: 860px; margin-bottom: 28px; padding-bottom: 20px; border-bottom: 2px solid var(--border-ink);">
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px;">
+        <span class="tag tag--teal">{platform} 客户端教程</span>
+        <span class="tag">{core}</span>
+        <span class="tag">{license}</span>
+        <span style="font-family: var(--font-mono); font-size: 0.8rem; color: var(--ink-muted);">
+          阅读约 {readingTime}
+        </span>
+      </div>
+      <h1 style="font-family: var(--font-serif); font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.25; margin: 0 0 12px;">
+        {title}
+      </h1>
+      <p style="font-size: 1.02rem; color: var(--ink-secondary); margin: 0;">
+        {description}
+      </p>
+    </header>
+
+    <div class="article-layout">
+      <div class="prose card" style="padding: clamp(20px, 3vw, 34px);">
+        <Content />
+      </div>
+      <TOC headings={headings} />
+    </div>
+  </article>
+</BaseLayout>

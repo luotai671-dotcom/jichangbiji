@@ -1,0 +1,80 @@
+---
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import type { NavItem } from '@data/navigation';
+import { TOPIC_HIERARCHY } from '@data/topic-hierarchy';
+
+interface Props {
+  nav: NavItem;
+  headline: string;
+}
+
+const { nav, headline } = Astro.props;
+const topicCluster = TOPIC_HIERARCHY.find((t) => t.id === nav.id);
+---
+
+<section style="background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline); padding-block: 28px 32px;">
+  <div class="container">
+    <Breadcrumbs items={[{ label: nav.label }]} />
+
+    <div class="eyebrow">
+      <span>机场笔记专栏</span>
+      <span>·</span>
+      <span>研究聚焦：{nav.primaryKeyword}</span>
+    </div>
+    <h1 style="font-family: var(--font-serif); font-size: clamp(1.65rem, 3vw, 2.3rem); line-height: 1.25; margin: 8px 0 10px;">
+      {headline}
+    </h1>
+    <p style="font-size: 1rem; color: var(--ink-secondary); max-width: 780px; margin: 0 0 22px;">
+      {nav.description}
+    </p>
+
+    {
+      topicCluster ? (
+        <div class="grid-2" style="gap: 16px;">
+          {topicCluster.level2.map((l2, idx) => (
+            <div class="card" style="padding: 16px 18px; background: var(--bg-paper); display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+              <div>
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px;">
+                  <span style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-teal); font-weight: 700;">
+                    {l2.keyword}
+                  </span>
+                  <a href={l2.href} style="font-size: 0.78rem; font-weight: 600; color: var(--accent-teal);">
+                    查看全部 →
+                  </a>
+                </div>
+                <h2 style="font-family: var(--font-serif); font-size: 1.08rem; margin: 0 0 6px;">
+                  <a href={l2.href}>{l2.title}</a>
+                </h2>
+                <p style="font-size: 0.84rem; color: var(--ink-muted); margin: 0 0 10px; line-height: 1.55;">
+                  {l2.description}
+                </p>
+              </div>
+              <ul style="list-style: none; margin: 0; padding: 10px 0 0; border-top: 1px solid var(--border-hairline); display: flex; flex-direction: column; gap: 5px; font-size: 0.82rem;">
+                {l2.level3.map((l3) => (
+                  <li>
+                    <a href={l3.href} style="color: var(--ink-secondary); display: flex; justify-content: space-between; gap: 8px;">
+                      <span>↳ {l3.title}</span>
+                      <span style="color: var(--accent-teal); white-space: nowrap;">阅读</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      ) : (
+        <div class="grid-3">
+          {nav.subItems.map((sub, idx) => (
+            <a href={sub.href} class="card" style="padding: 14px 16px; background: var(--bg-paper);">
+              <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-teal); font-weight: 700; margin-bottom: 4px;">
+                专题聚焦
+              </div>
+              <div style="font-weight: 700; font-size: 0.98rem; margin-bottom: 4px;">{sub.label}</div>
+              <div style="font-size: 0.83rem; color: var(--ink-muted);">{sub.description}</div>
+            </a>
+          ))}
+        </div>
+      )
+    }
+  </div>
+</section>

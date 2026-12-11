@@ -1,0 +1,69 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import { EXTRA_TOPICS_NAV } from '@data/navigation';
+import { SERVICES } from '@data/services';
+
+const nav = EXTRA_TOPICS_NAV.find((n) => n.id === 'brands')!;
+const tier1 = SERVICES.slice(0, 7);
+const tier2 = SERVICES.slice(7, 15);
+const tier3 = SERVICES.slice(15, 23);
+---
+
+<BaseLayout
+  title="机场品牌档案与资料库：23 家收录品牌完整参数与优惠码"
+  description="集中查阅机场笔记收录的 23 家机场品牌档案：闪电鼠（Rank #1 主推）、大佬云、榴莲云至星岛梦的起步价格、线路标注、VLESS 协议与官方合作入口。"
+  keywords={['机场品牌档案', '机场品牌评测', '23家机场', '闪电鼠机场', '大佬云机场']}
+  activeNav="reviews"
+>
+  <ChannelHeader nav={nav} headline="23 家机场品牌档案与资料库" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 40px;">
+    {
+      [
+        { id: 'tier1', title: '一、核心主推与第 1–7 名品牌档案', list: tier1 },
+        { id: 'tier2', title: '二、第 8–15 名专线品牌档案', list: tier2 },
+        { id: 'tier3', title: '三、第 16–23 名收录品牌档案', list: tier3 },
+      ].map((group) => (
+        <section id={group.id}>
+          <div class="section-heading">
+            <h2 class="section-heading__title">{group.title}</h2>
+          </div>
+          <div class="grid-3">
+            {group.list.map((s) => (
+              <div class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+                <div>
+                  <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                    <span class="tag tag--teal">Rank #{s.rank}</span>
+                    {s.isFeatured && <span class="tag tag--signal">{s.featuredLabel ?? '主推'}</span>}
+                    <strong style="font-family: var(--font-mono);">{s.startingPrice}</strong>
+                  </div>
+                  <h3 style="font-family: var(--font-serif); margin: 0 0 6px;">
+                    <a href={`/brands/${s.slug}/`}>{s.name}</a>
+                  </h3>
+                  <div style="font-size: 0.84rem; color: var(--ink-muted);">
+                    线路：{s.routeType} · 协议：{s.protocol}
+                    {s.couponCode && <> · 优惠码：<code>{s.couponCode}</code></>}
+                  </div>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <a href={`/brands/${s.slug}/`} class="btn btn--outline" style="font-size: 0.8rem; padding: 5px 12px;">品牌档案</a>
+                  <a href={`/articles/${s.reviewSlug}/`} class="btn btn--outline" style="font-size: 0.8rem; padding: 5px 12px;">深度测评</a>
+                  <a
+                    href={s.goUrl}
+                    target="_blank"
+                    rel="nofollow sponsored noopener noreferrer"
+                    class="btn btn--primary"
+                    style="font-size: 0.8rem; padding: 5px 12px;"
+                  >
+                    官网 ↗
+                  </a>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

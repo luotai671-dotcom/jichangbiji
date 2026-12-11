@@ -1,0 +1,67 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { PRIMARY_NAV } from '@data/navigation';
+import { SERVICES } from '@data/services';
+
+const nav = PRIMARY_NAV.find((n) => n.id === 'reviews')!;
+const reviewArticles = (await getCollection('articles'))
+  .filter((a) => a.data.category === 'reviews')
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title="机场品牌深度测评与 23 家档案库"
+  description="机场笔记 23 家收录机场的独立品牌档案与深度测评文章合集，明确区分商家声明数据与本站核验结论。"
+  keywords={['机场测评', '机场品牌测评', '23家机场测评']}
+  activeNav="reviews"
+>
+  <ChannelHeader nav={nav} headline="23 家机场品牌档案与深度测评库" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 40px;">
+    <section id="brands">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">一、23 家品牌独立档案库</h2>
+          <p class="section-heading__sub">点击任意品牌进入包含 12 大维度的完整档案详情页</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        {
+          SERVICES.map((s) => (
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                <span class="tag tag--teal">Rank #{s.rank}</span>
+                <strong style="font-family: var(--font-mono);">{s.startingPrice}</strong>
+              </div>
+              <h3 style="margin: 0 0 6px; font-family: var(--font-serif);">
+                <a href={`/brands/${s.slug}/`}>{s.name}</a>
+              </h3>
+              <div style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 12px;">
+                {s.routeType} · {s.protocol} {s.couponCode ? `· 优惠码 ${s.couponCode}` : ''}
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <a href={`/brands/${s.slug}/`} style="color: var(--accent-teal); font-weight: 600; font-size: 0.85rem;">品牌档案 →</a>
+                <a href={`/articles/${s.reviewSlug}/`} style="font-weight: 600; font-size: 0.85rem;">深度测评 →</a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="latest">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">二、全部品牌深度测评文章（{reviewArticles.length} 篇）</h2>
+          <p class="section-heading__sub">每篇文章均附带 3 组独立 FAQ 与实用核验建议</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        {reviewArticles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

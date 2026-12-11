@@ -1,0 +1,47 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import Pagination from '@components/Pagination.astro';
+
+export async function getStaticPaths() {
+  const PAGE_SIZE = 6;
+  const allArticles = (await getCollection('articles')).sort(
+    (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+  );
+  const totalPages = Math.max(1, Math.ceil(allArticles.length / PAGE_SIZE));
+
+  return Array.from({ length: totalPages }, (_, idx) => {
+    const page = idx + 1;
+    return {
+      params: { page: String(page) },
+      props: {
+        page,
+        totalPages,
+        articles: allArticles.slice(idx * PAGE_SIZE, (idx + 1) * PAGE_SIZE),
+      },
+    };
+  });
+}
+
+const { page, totalPages, articles } = Astro.props;
+---
+
+<BaseLayout title={`全部文章归档 - 第 ${page} 页`} activeNav="home">
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '全部文章归档', href: '/articles/' }, { label: `第 ${page} 页` }]} />
+
+    <div class="section-heading">
+      <div>
+        <h1 class="section-heading__title">全部研究文章归档（第 {page} 页）</h1>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      {articles.map((article) => <ArticleCard article={article} />)}
+    </div>
+
+    <Pagination currentPage={page} totalPages={totalPages} basePath="/articles" />
+  </div>
+</BaseLayout>

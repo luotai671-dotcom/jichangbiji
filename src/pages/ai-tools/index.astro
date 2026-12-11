@@ -1,0 +1,56 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+
+const tools = (await getCollection('aiTools')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="AI 工具与网络环境专题：ChatGPT / Claude / Gemini / Cursor 接入指南"
+  description="机场笔记 AI 工具网络环境专题，覆盖 ChatGPT、Claude、Gemini、DeepSeek、Cursor、GitHub Copilot、Perplexity、Midjourney 与 Grok 的官方接入、网络排错与安全边界。"
+  keywords={['AI工具网络配置', 'ChatGPT网络问题', 'Claude访问故障', 'Cursor代理设置', 'Gemini地区限制']}
+  activeNav="clients"
+>
+  <section style="background: var(--bg-surface); border-bottom: 1px solid var(--border-hairline); padding-block: 28px 32px;">
+    <div class="container">
+      <Breadcrumbs items={[{ label: 'AI工具与网络环境专题' }]} />
+      <div class="eyebrow">AI WORKFLOWS · 独立专题库</div>
+      <h1 style="font-family: var(--font-serif); font-size: clamp(1.65rem, 3vw, 2.3rem); margin: 8px 0 10px;">
+        AI 工具与网络环境专题中心
+      </h1>
+      <p style="font-size: 1rem; color: var(--ink-secondary); max-width: 780px; margin: 0 0 14px;">
+        系统整理主流生成式 AI 与编程助手的官方使用方式、平台兼容性、常见网络连接故障及账号安全边界。
+      </p>
+      <div style="font-size: 0.85rem; color: var(--ink-muted); background: var(--bg-paper); padding: 10px 14px; border-radius: var(--radius-md); border: 1px solid var(--border-hairline); max-width: 780px;">
+        <strong>合规与透明声明：</strong>本站不宣称任何机场能够保证访问所有 AI 工具，也不保证特定地区服务的可用性。各 AI 平台的访问资格与风控策略由对应服务商动态决定，请优先遵循官方使用条款。
+      </div>
+    </div>
+  </section>
+
+  <div class="container" style="padding-top: 36px;">
+    <div class="grid-3">
+      {
+        tools.map((t) => (
+          <a href={`/ai-tools/${t.id}/`} class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 12px;">
+            <div>
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="tag tag--teal">{t.data.vendor}</span>
+                <span style="font-size: 0.76rem; color: var(--ink-muted);">{t.data.platforms}</span>
+              </div>
+              <h2 style="font-family: var(--font-serif); font-size: 1.2rem; margin: 0 0 8px;">
+                {t.data.toolName}
+              </h2>
+              <p style="margin: 0; font-size: 0.88rem; color: var(--ink-secondary); line-height: 1.6;">
+                {t.data.description}
+              </p>
+            </div>
+            <div style="font-size: 0.85rem; font-weight: 600; color: var(--accent-teal);">
+              查看网络环境与排错指南 →
+            </div>
+          </a>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

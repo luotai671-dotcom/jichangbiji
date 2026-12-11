@@ -1,0 +1,84 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { PRIMARY_NAV } from '@data/navigation';
+
+const nav = PRIMARY_NAV.find((n) => n.id === 'guides')!;
+const guideArticles = (await getCollection('articles'))
+  .filter((a) => a.data.category === 'guides' || a.data.category === 'clients')
+  .slice(0, 6);
+
+const stepCards = [
+  {
+    step: 'STEP 01',
+    title: '明确预算与月流量需求',
+    body: '先对比 8–10 元入门档、15–20 元均衡档与 22–30 元进阶档，首次优先选择月付试错。',
+    href: '/articles/topics/beginner-airport-buying-guide/',
+  },
+  {
+    step: 'STEP 02',
+    title: '核验开源客户端来源',
+    body: '从官方 GitHub Release 或 App Store 获取 Clash Verge Rev、v2rayN、Shadowrocket 等软件。',
+    href: '/clients/',
+  },
+  {
+    step: 'STEP 03',
+    title: '导入订阅与多端配置备份',
+    body: '学习订阅安全管理、防止 Token 泄露，并建立本地加密配置快照与备用恢复方案。',
+    href: '/articles/guides/multi-client-subscription-backup/',
+  },
+  {
+    step: 'STEP 04',
+    title: 'Clash 规则分流实操',
+    body: '配置国内网站 DIRECT 直连、海外常用优选与 AI 服务独立策略组，兼顾速度与风控。',
+    href: '/articles/guides/clash-rule-routing-practical-guide/',
+  },
+];
+---
+
+<BaseLayout
+  title="机场选购指南与全平台使用教程"
+  description="从零开始的机场选购避坑、订阅链接管理与备份、Clash 规则分流实操及多平台客户端部署教程。"
+  keywords={['机场选购指南', '机场使用教程', 'Clash规则分流', '订阅备份']}
+  activeNav="guides"
+>
+  <ChannelHeader nav={nav} headline="机场选购指南与系统化使用教程" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 40px;">
+    <section id="onboarding">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">一、新手选购与使用 4 步核心专题</h2>
+          <p class="section-heading__sub">点击任意步骤卡片进入对应 3,000+ 字完整实操指南</p>
+        </div>
+      </div>
+      <div class="grid-2">
+        {
+          stepCards.map((c) => (
+            <a href={c.href} class="card" style="display: flex; flex-direction: column; justify-content: space-between; gap: 10px;">
+              <div>
+                <span class="tag tag--teal">{c.step}</span>
+                <h3 style="margin: 8px 0 6px;">{c.title}</h3>
+                <p style="font-size: 0.88rem; color: var(--ink-secondary); margin: 0;">{c.body}</p>
+              </div>
+              <div style="font-size: 0.84rem; font-weight: 600; color: var(--accent-teal);">阅读详细教程 →</div>
+            </a>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="rules">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">二、分流规则与客户端教程直达</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        {guideArticles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,115 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { PRIMARY_NAV } from '@data/navigation';
+import { SERVICES } from '@data/services';
+
+const nav = PRIMARY_NAV.find((n) => n.id === 'recommendations')!;
+const budgetServices = SERVICES.filter((s) => s.priceNumeric <= 15);
+const premiumServices = SERVICES.filter((s) => s.priceNumeric > 15);
+const articles = (await getCollection('articles')).slice(0, 6);
+---
+
+<BaseLayout
+  title="2026 机场推荐清单：23 家 VLESS 专线机场场景选型"
+  description="机场笔记独立机场推荐栏目，按入门高性价比（8-15元/月）与进阶专线（18-30元/月）呈现 23 家收录品牌。"
+  keywords={['机场推荐', '高性价比机场推荐', 'IEPL机场推荐', 'IPLC机场推荐']}
+  activeNav="recommendations"
+>
+  <ChannelHeader nav={nav} headline="2026 场景化机场推荐清单（23 家数据库）" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 40px;">
+    <section id="budget">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">一、高性价比入门与主流档位推荐（8–15 元/月）</h2>
+          <p class="section-heading__sub">涵盖闪电鼠（主推）、大佬云、榴莲云、神行加速、云界线、环球梯等入门与均衡品牌</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        {
+          budgetServices.map((s) => (
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="tag tag--teal">Rank #{s.rank}</span>
+                <strong style="font-family: var(--font-mono);">{s.startingPrice}</strong>
+              </div>
+              <h3 style="margin: 0 0 6px; font-family: var(--font-serif);">
+                <a href={`/brands/${s.slug}/`}>{s.name}</a>
+              </h3>
+              <div style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 10px;">
+                线路：{s.routeType} · 协议：{s.protocol}
+                {s.couponCode && <> · 优惠码：<code>{s.couponCode}</code></>}
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href={`/brands/${s.slug}/`} class="btn btn--outline" style="font-size: 0.8rem; padding: 6px 12px;">档案</a>
+                <a
+                  href={s.goUrl}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
+                  class="btn btn--primary"
+                  style="font-size: 0.8rem; padding: 6px 12px;"
+                >
+                  官方入口 ↗
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="premium">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">二、进阶专线档位推荐（18–30 元/月）</h2>
+          <p class="section-heading__sub">覆盖极连云、隐形人、飞V、二猫云、闪跃、灵动云、梯子云、暮光加速、浪网等</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        {
+          premiumServices.map((s) => (
+            <div class="card">
+              <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+                <span class="tag tag--signal">Rank #{s.rank}</span>
+                <strong style="font-family: var(--font-mono);">{s.startingPrice}</strong>
+              </div>
+              <h3 style="margin: 0 0 6px; font-family: var(--font-serif);">
+                <a href={`/brands/${s.slug}/`}>{s.name}</a>
+              </h3>
+              <div style="font-size: 0.84rem; color: var(--ink-muted); margin-bottom: 10px;">
+                线路：{s.routeType} · 协议：{s.protocol}
+                {s.couponCode && <> · 优惠码：<code>{s.couponCode}</code></>}
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <a href={`/brands/${s.slug}/`} class="btn btn--outline" style="font-size: 0.8rem; padding: 6px 12px;">档案</a>
+                <a
+                  href={s.goUrl}
+                  target="_blank"
+                  rel="nofollow sponsored noopener noreferrer"
+                  class="btn btn--primary"
+                  style="font-size: 0.8rem; padding: 6px 12px;"
+                >
+                  官方入口 ↗
+                </a>
+              </div>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section id="streaming-ai">
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">三、最新深度测评文章</h2>
+        </div>
+      </div>
+      <div class="grid-3">
+        {articles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

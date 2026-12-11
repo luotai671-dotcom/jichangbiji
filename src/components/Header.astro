@@ -1,0 +1,292 @@
+---
+import Logo from './Logo.astro';
+import { PRIMARY_NAV, EXTRA_TOPICS_NAV } from '@data/navigation';
+import { TOPIC_HIERARCHY } from '@data/topic-hierarchy';
+import { SITE } from '@data/site';
+
+interface Props {
+  activeNav?: string;
+}
+
+const { activeNav = 'home' } = Astro.props;
+const allMobileNav = [...PRIMARY_NAV, ...EXTRA_TOPICS_NAV];
+---
+
+<header class="site-header">
+  <!-- Editorial Top Bar -->
+  <div class="masthead-top">
+    <div class="container masthead-top__inner">
+      <div class="masthead-meta">
+        <span class="masthead-badge">{SITE.editorialEdition}</span>
+        <span>{SITE.updateCycle}</span>
+      </div>
+      <div class="masthead-links">
+        <a href="/topics/">完整内容索引</a>
+        <a href="/articles/">全部文章归档</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Brand Masthead -->
+  <div class="masthead-main">
+    <div class="container masthead-main__inner">
+      <Logo />
+      <div class="masthead-actions">
+        <button
+          type="button"
+          class="search-trigger"
+          id="open-search-modal"
+          aria-label="打开站内搜索"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <span>搜索机场 / 线路 / 教程</span>
+          <kbd>Ctrl K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="open-mobile-drawer"
+          aria-label="打开导航菜单"
+          aria-expanded="false"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Priority+ Adaptive Editorial Navigation Rail -->
+  <nav class="nav-rail" aria-label="主导航">
+    <div class="container nav-rail__inner" id="nav-rail-inner">
+      <ul class="nav-rail__list" id="nav-rail-list">
+        {
+          PRIMARY_NAV.map((item) => (
+            <li class="nav-rail__item" data-nav-id={item.id}>
+              <a
+                href={item.href}
+                class:list={['nav-rail__link', { 'is-active': activeNav === item.id }]}
+              >
+                <span>{item.label}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+
+      <div class="nav-more" id="nav-more">
+        <button
+          type="button"
+          class="nav-more__btn"
+          id="nav-more-btn"
+          aria-expanded="false"
+          aria-haspopup="true"
+        >
+          <span>更多</span>
+          <span aria-hidden="true">▾</span>
+        </button>
+        <div class="nav-more__menu" id="nav-more-menu" role="menu">
+          <div id="nav-more-overflow"></div>
+          <div class="nav-more__divider">更多深度专栏</div>
+          {
+            EXTRA_TOPICS_NAV.map((ext) => (
+              <a
+                href={ext.href}
+                class:list={['nav-more__link', { 'is-active': activeNav === ext.id }]}
+                role="menuitem"
+              >
+                <span>{ext.label}</span>
+              </a>
+            ))
+          }
+          <a href="/topics/" class="nav-more__link" role="menuitem" style="border-top: 1px solid var(--border-hairline); margin-top: 4px; padding-top: 10px; color: var(--accent-teal); font-weight: 700;">
+            查看完整内容索引 →
+          </a>
+        </div>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Independent Mobile Navigation Drawer with Expandable Level-2 Sub-menus -->
+<div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+  <div class="mobile-drawer__panel" role="dialog" aria-label="移动端导航">
+    <div class="mobile-drawer__header">
+      <Logo showSubtitle={false} compact={true} />
+      <button
+        type="button"
+        class="btn btn--outline"
+        id="close-mobile-drawer"
+        aria-label="关闭菜单"
+        style="padding: 6px 12px;"
+      >
+        关闭
+      </button>
+    </div>
+
+    <a href="/search/" class="btn btn--primary" style="width: 100%;">
+      全站关键词搜索
+    </a>
+
+    <nav class="mobile-drawer__nav" aria-label="移动端主目录">
+      {
+        allMobileNav.map((item) => {
+          const cluster = TOPIC_HIERARCHY.find((t) => t.id === item.id);
+          const subLinks = cluster
+            ? cluster.level2.map((l2) => ({ label: l2.title, href: l2.href }))
+            : item.subItems.map((s) => ({ label: s.label, href: s.href }));
+          return (
+            <div class="mobile-drawer__group">
+              <div class="mobile-drawer__row">
+                <a
+                  href={item.href}
+                  class:list={['mobile-drawer__link', { 'is-active': activeNav === item.id }]}
+                >
+                  <span>{item.label}</span>
+                </a>
+                {subLinks.length > 0 && (
+                  <button
+                    type="button"
+                    class="mobile-drawer__toggle"
+                    aria-expanded="false"
+                    aria-label={`展开 ${item.label} 二级菜单`}
+                  >
+                    +
+                  </button>
+                )}
+              </div>
+              {subLinks.length > 0 && (
+                <div class="mobile-drawer__sub">
+                  {subLinks.map((sub) => (
+                    <a href={sub.href}>{sub.label}</a>
+                  ))}
+                </div>
+              )}
+            </div>
+          );
+        })
+      }
+    </nav>
+
+    <div style="margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border-hairline); font-size: 0.82rem; color: var(--ink-muted);">
+      <div><a href="/articles/">全部文章归档</a> · <a href="/topics/">内容索引</a></div>
+      <div style="margin-top: 4px;">https://jichangbj.top</div>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  // 1. Mobile Drawer & Accordion Sub-menus
+  (function () {
+    var openBtn = document.getElementById('open-mobile-drawer');
+    var closeBtn = document.getElementById('close-mobile-drawer');
+    var drawer = document.getElementById('mobile-drawer');
+
+    function toggleDrawer(open) {
+      if (!drawer || !openBtn) return;
+      drawer.classList.toggle('is-open', open);
+      drawer.setAttribute('aria-hidden', String(!open));
+      openBtn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    if (openBtn) openBtn.addEventListener('click', function () { toggleDrawer(true); });
+    if (closeBtn) closeBtn.addEventListener('click', function () { toggleDrawer(false); });
+    if (drawer) {
+      drawer.addEventListener('click', function (e) {
+        if (e.target === drawer) toggleDrawer(false);
+      });
+    }
+
+    document.querySelectorAll('.mobile-drawer__toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var group = btn.closest('.mobile-drawer__group');
+        if (!group) return;
+        var expanded = group.classList.toggle('is-expanded');
+        btn.setAttribute('aria-expanded', String(expanded));
+        btn.textContent = expanded ? '−' : '+';
+      });
+    });
+
+    // 2. Priority+ Adaptive Desktop/Tablet Nav
+    var navInner = document.getElementById('nav-rail-inner');
+    var navList = document.getElementById('nav-rail-list');
+    var navMore = document.getElementById('nav-more');
+    var navMoreBtn = document.getElementById('nav-more-btn');
+    var overflowHost = document.getElementById('nav-more-overflow');
+
+    function layoutPriorityNav() {
+      if (!navInner || !navList || !navMore || !navMoreBtn || !overflowHost) return;
+      if (window.innerWidth <= 767) return;
+
+      var items = Array.prototype.slice.call(navList.querySelectorAll('.nav-rail__item'));
+      items.forEach(function (li) { li.classList.remove('is-overflowed'); });
+      overflowHost.innerHTML = '';
+
+      var moreWidth = navMore.getBoundingClientRect().width || 88;
+      var available = navInner.clientWidth - moreWidth - 16;
+
+      var used = 0;
+      var overflowed = [];
+
+      for (var i = 0; i < items.length; i++) {
+        var li = items[i];
+        var w = li.getBoundingClientRect().width;
+        if (used + w <= available) {
+          used += w;
+        } else {
+          overflowed.push(li);
+        }
+      }
+
+      var hasActiveInMore = false;
+      if (overflowed.length > 0) {
+        var divider = document.createElement('div');
+        divider.className = 'nav-more__divider';
+        divider.textContent = '更多主栏目';
+        overflowHost.appendChild(divider);
+
+        for (var j = 0; j < overflowed.length; j++) {
+          var oli = overflowed[j];
+          oli.classList.add('is-overflowed');
+          var link = oli.querySelector('a');
+          if (link) {
+            var clone = link.cloneNode(true);
+            clone.className = 'nav-more__link' + (link.classList.contains('is-active') ? ' is-active' : '');
+            clone.setAttribute('role', 'menuitem');
+            if (link.classList.contains('is-active')) hasActiveInMore = true;
+            overflowHost.appendChild(clone);
+          }
+        }
+      }
+
+      navMoreBtn.classList.toggle('is-active', hasActiveInMore);
+    }
+
+    if (navMoreBtn) {
+      navMoreBtn.addEventListener('click', function (e) {
+        e.stopPropagation();
+        var isOpen = navMore && navMore.classList.toggle('is-open');
+        navMoreBtn.setAttribute('aria-expanded', String(Boolean(isOpen)));
+      });
+    }
+
+    document.addEventListener('click', function (e) {
+      if (navMore && !navMore.contains(e.target)) {
+        navMore.classList.remove('is-open');
+        if (navMoreBtn) navMoreBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    if (typeof ResizeObserver !== 'undefined' && navInner) {
+      new ResizeObserver(function () { layoutPriorityNav(); }).observe(navInner);
+    }
+    window.addEventListener('resize', layoutPriorityNav);
+    layoutPriorityNav();
+  })();
+</script>

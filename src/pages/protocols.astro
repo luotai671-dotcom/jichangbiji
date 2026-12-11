@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import ChannelHeader from '@components/ChannelHeader.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import { EXTRA_TOPICS_NAV } from '@data/navigation';
+
+const nav = EXTRA_TOPICS_NAV.find((n) => n.id === 'protocols')!;
+const protoArticles = (await getCollection('articles'))
+  .filter((a) => a.id.includes('protocol') || a.id.includes('vless') || a.id.includes('hysteria2') || a.id.includes('trojan') || a.id.includes('shadowsocks'))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout
+  title="机场协议与网络技术研究：VLESS / Reality / Hysteria2 / Trojan / SS-2022"
+  description="机场笔记协议研究专栏：深入研究 VLESS + Reality、Hysteria2 (QUIC)、Trojan 与 Shadowsocks-2022 四大现代代理协议原理、配置与排错。"
+  keywords={['机场协议研究', 'VLESS Reality教程', 'Hysteria2配置', 'Trojan协议解析', 'Shadowsocks-2022教程']}
+  activeNav="tech"
+>
+  <ChannelHeader nav={nav} headline="机场协议与网络技术研究（四大现代协议）" />
+
+  <div class="container" style="padding-top: 36px; display: flex; flex-direction: column; gap: 36px;">
+    <section>
+      <div class="section-heading">
+        <div>
+          <h2 class="section-heading__title">核心协议深度技术长文（{protoArticles.length} 篇）</h2>
+          <p class="section-heading__sub">覆盖握手原理、Mihomo / sing-box 配置字段、UDP QoS 排查与硬件加速</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        {protoArticles.map((a) => <ArticleCard article={a} />)}
+      </div>
+    </section>
+  </div>
+</BaseLayout>

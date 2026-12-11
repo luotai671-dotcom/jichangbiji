@@ -1,0 +1,26 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="页面未找到 (404)"
+  description="抱歉，您访问的页面不存在或已迁移。请返回机场笔记首页或使用站内搜索查找所需机场测评与教程。"
+  noindex={true}
+>
+  <div class="container container--narrow" style="padding-block: 64px; text-align: center;">
+    <div class="card" style="padding: 40px 24px;">
+      <div class="eyebrow" style="margin-bottom: 8px;">HTTP 404 · PAGE NOT FOUND</div>
+      <h1 style="font-family: var(--font-serif); font-size: 2rem; margin: 0 0 12px;">
+        未找到该页面
+      </h1>
+      <p style="color: var(--ink-secondary); max-width: 480px; margin: 0 auto 24px;">
+        您访问的地址可能输入有误。可以通过下方入口返回首页、浏览完整内容索引或使用全站搜索。
+      </p>
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="/" class="btn btn--primary">返回机场笔记首页</a>
+        <a href="/topics/" class="btn btn--outline">查看完整内容索引</a>
+        <a href="/search/" class="btn btn--outline">全站关键词搜索</a>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

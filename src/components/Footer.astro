@@ -1,0 +1,118 @@
+---
+import { SITE } from '@data/site';
+
+const footerColumns = [
+  {
+    title: '机场推荐与榜单',
+    links: [
+      { label: '2027机场推荐指南', href: '/articles/topics/2027-airport-recommendation-guide/' },
+      { label: '机场排行榜', href: '/rankings/' },
+      { label: '23家机场推荐矩阵', href: '/recommendations/' },
+      { label: '机场品牌深度评测', href: '/reviews/' },
+      { label: '主推品牌档案', href: '/brands/shandianshu/' },
+      { label: '机场综合选购指南', href: '/guides/' },
+    ],
+  },
+  {
+    title: '价格与线路研究',
+    links: [
+      { label: '机场价格与套餐对比', href: '/pricing/' },
+      { label: 'IEPL与IPLC专线解析', href: '/articles/iepl-iplc-bgp-architecture-guide/' },
+      { label: '机场流量倍率分析', href: '/multipliers/' },
+      { label: '机场线路稳定性研究', href: '/articles/topics/airport-route-stability-analysis/' },
+      { label: '机场测速与延迟分析', href: '/articles/tech/latency-and-packet-loss-analysis/' },
+      { label: '晚高峰网络表现研究', href: '/articles/late-peak-stability-benchmark/' },
+    ],
+  },
+  {
+    title: '新手使用与技术指南',
+    links: [
+      { label: '新手机场选购教程', href: '/articles/topics/beginner-airport-buying-guide/' },
+      { label: 'Windows客户端教程', href: '/articles/topics/windows-airport-usage-guide/' },
+      { label: 'macOS客户端教程', href: '/articles/topics/macos-airport-usage-guide/' },
+      { label: 'iOS客户端教程', href: '/articles/topics/ios-airport-usage-guide/' },
+      { label: 'Android客户端教程', href: '/articles/topics/android-airport-usage-guide/' },
+      { label: 'Clash与小火箭使用指南', href: '/clients/' },
+      { label: '机场连接故障排查', href: '/articles/faq/subscription-and-connection-troubleshooting/' },
+    ],
+  },
+  {
+    title: '品牌与网站信息',
+    links: [
+      { label: '关于机场笔记', href: '/about/' },
+      { label: '23家机场品牌资料库', href: '/brands/' },
+      { label: '常见问题', href: '/faq/' },
+      { label: '商业合作与推广披露', href: '/disclosure/' },
+      { label: '全站文章索引', href: '/articles/' },
+    ],
+  },
+];
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <!-- 第一栏：品牌与研究定位 -->
+      <div class="footer-brand-card">
+        <div style="font-family: var(--font-serif); font-size: 1.4rem; font-weight: 800; letter-spacing: -0.01em;">
+          {SITE.brandName} · <span style="font-family: var(--font-mono); font-size: 0.88rem; color: #14b8a6;">{SITE.englishBrand}</span>
+        </div>
+        <ul class="footer-brand-pillars">
+          <li>独立机场评测与资料研究平台</li>
+          <li>机场推荐与选购参考</li>
+          <li>机场线路及技术研究</li>
+        </ul>
+        <p style="color: #94a3b8; font-size: 0.83rem; margin: 0 0 12px; line-height: 1.6; max-width: 340px;">
+          坚持透明化区分商家公开参数与实测验证数据，不虚构未测跑分，商业合作入口均标注 <code>sponsored nofollow</code>。
+        </p>
+        <div style="font-family: var(--font-mono); font-size: 0.78rem; color: #cbd5e1;">
+          官网域名：<a href="/" style="color: #14b8a6; text-decoration: underline;">{SITE.domain}</a>
+        </div>
+      </div>
+
+      <!-- 第二至五栏：推荐榜单 / 价格线路 / 新手技术 / 品牌信息 -->
+      {
+        footerColumns.map((col, idx) => (
+          <div class:list={['footer-col-group', { 'is-open': idx === 0 }]}>
+            <h3 class="footer-heading">{col.title}</h3>
+            <button
+              type="button"
+              class="footer-col-toggle"
+              aria-expanded={idx === 0 ? 'true' : 'false'}
+            >
+              <span>{col.title}</span>
+              <span aria-hidden="true">{idx === 0 ? '−' : '+'}</span>
+            </button>
+            <ul class="footer-links">
+              {col.links.map((link) => (
+                <li>
+                  <a href={link.href}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+
+    <div class="footer-bottom">
+      <span>© {new Date().getFullYear()} {SITE.brandName} ({SITE.englishBrand}). 独立机场评测与资料研究平台 · 仅供网络技术研究与选型参考。</span>
+      <span><a href="/disclosure/" style="text-decoration: underline;">商业合作与推广披露</a> · <a href="/about/" style="text-decoration: underline;">关于机场笔记</a></span>
+    </div>
+  </div>
+</footer>
+
+<script is:inline>
+  (function () {
+    document.querySelectorAll('.footer-col-toggle').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var group = btn.closest('.footer-col-group');
+        if (!group) return;
+        var isOpen = group.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+        var icon = btn.querySelector('span:last-child');
+        if (icon) icon.textContent = isOpen ? '−' : '+';
+      });
+    });
+  })();
+</script>

@@ -1,0 +1,22 @@
+{
+  "name": "jichang-notes",
+  "type": "module",
+  "version": "1.0.0",
+  "description": "机场笔记 (Jichang Notes) - 独立机场推荐与线路测评资料平台",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "check": "astro check",
+    "test": "node scripts/validate-single-sitemap.ts && node scripts/validate-seo-site.ts",
+    "build": "astro check && astro build && node scripts/validate-single-sitemap.ts && node scripts/validate-seo-site.ts",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "dependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@astrojs/mdx": "^4.0.0",
+    "@astrojs/rss": "^4.0.10",
+    "astro": "^5.1.0",
+    "typescript": "^5.7.2"
+  }
+}

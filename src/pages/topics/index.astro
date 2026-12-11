@@ -1,0 +1,61 @@
+---
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import { TOPIC_HIERARCHY } from '@data/topic-hierarchy';
+---
+
+<BaseLayout
+  title="机场笔记完整内容索引：机场推荐、测评、线路与客户端指南"
+  description="浏览机场笔记（Jichang Notes）完整内容索引，涵盖机场推荐榜单、23 家品牌测评、线路技术研究、客户端教程及常见问题排查。"
+  keywords={['机场笔记内容索引', '机场推荐专题', '机场测评专题', '机场技术专题']}
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '完整内容索引' }]} />
+
+    <div class="section-heading">
+      <div>
+        <h1 class="section-heading__title">机场笔记完整内容索引</h1>
+        <p class="section-heading__sub">按使用需求与技术主题系统归档全站测评报告、选购指南与实操教程</p>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 24px;">
+      {
+        TOPIC_HIERARCHY.map((l1) => (
+          <section class="card" style="border-top: 3px solid var(--accent-teal);">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; margin-bottom: 14px;">
+              <div>
+                <div class="eyebrow">机场笔记专栏 · {l1.primaryKeyword}</div>
+                <h2 style="font-family: var(--font-serif); font-size: 1.35rem; margin: 4px 0 6px;">
+                  <a href={l1.href}>{l1.title}</a>
+                </h2>
+                <p style="margin: 0; font-size: 0.9rem; color: var(--ink-secondary);">{l1.description}</p>
+              </div>
+              <a href={l1.href} class="btn btn--primary" style="font-size: 0.82rem;">查看全部 →</a>
+            </div>
+
+            <div class="grid-2" style="gap: 14px;">
+              {l1.level2.map((l2) => (
+                <div class="card" style="padding: 14px 16px; background: var(--bg-paper);">
+                  <div style="font-family: var(--font-mono); font-size: 0.72rem; color: var(--accent-teal); font-weight: 700; margin-bottom: 4px;">
+                    专题聚焦 · {l2.keyword}
+                  </div>
+                  <h3 style="font-family: var(--font-serif); font-size: 1.04rem; margin: 0 0 6px;">
+                    <a href={l2.href}>{l2.title}</a>
+                  </h3>
+                  <ul style="list-style: none; margin: 0; padding: 8px 0 0; border-top: 1px solid var(--border-hairline); display: flex; flex-direction: column; gap: 4px; font-size: 0.82rem;">
+                    {l2.level3.map((l3) => (
+                      <li>
+                        <a href={l3.href} style="color: var(--ink-secondary);">↳ {l3.title}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </section>
+        ))
+      }
+    </div>
+  </div>
+</BaseLayout>

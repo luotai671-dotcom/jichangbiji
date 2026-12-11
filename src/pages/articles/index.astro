@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import Breadcrumbs from '@components/Breadcrumbs.astro';
+import ArticleCard from '@components/ArticleCard.astro';
+import Pagination from '@components/Pagination.astro';
+
+const PAGE_SIZE = 6;
+const allArticles = (await getCollection('articles')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+const totalPages = Math.max(1, Math.ceil(allArticles.length / PAGE_SIZE));
+const pageArticles = allArticles.slice(0, PAGE_SIZE);
+
+const allTags = Array.from(new Set(allArticles.flatMap((a) => a.data.tags)));
+---
+
+<BaseLayout
+  title="全部文章归档与分类索引"
+  description="浏览机场笔记全部机场测评、线路技术研究、客户端配置与网络安全文章。"
+  activeNav="home"
+>
+  <div class="container" style="padding-top: 28px;">
+    <Breadcrumbs items={[{ label: '全部文章归档' }]} />
+
+    <div class="section-heading">
+      <div>
+        <h1 class="section-heading__title">全部研究文章归档</h1>
+        <p class="section-heading__sub">共收录 {allArticles.length} 篇实测报告与技术研究 · 支持标签筛选与分页浏览</p>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px;">
+      {allTags.map((tag) => (
+        <a href={`/tags/${encodeURIComponent(tag)}/`} class="tag">#{tag}</a>
+      ))}
+    </div>
+
+    <div class="grid-3">
+      {pageArticles.map((article) => <ArticleCard article={article} />)}
+    </div>
+
+    <Pagination currentPage={1} totalPages={totalPages} basePath="/articles" />
+  </div>
+</BaseLayout>
